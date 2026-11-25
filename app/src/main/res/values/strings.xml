@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">StudyFund</string>
+
+    <!-- Shared -->
+    <string name="nav_home">Home</string>
+    <string name="nav_applications">Applications</string>
+    <string name="nav_profile">Profile</string>
+    <string name="cd_back">Go back</string>
+    <string name="cd_notifications">Notifications</string>
+    <string name="cd_filter">Filter by category</string>
+    <string name="cd_bookmark">Save opportunity</string>
+    <string name="cd_bookmark_remove">Remove from saved</string>
+    <string name="cd_settings">Settings</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_apply">Apply</string>
+    <string name="user_name">Alex Reyes</string>
+    <string name="user_initials">AR</string>
+    <string name="user_id">STU-2026-001</string>
+    <string name="percent_value">%1$d%%</string>
+    <string name="match_badge">%1$d%% match</string>
+
+    <!-- Sign in -->
+    <string name="brand_initials">SF</string>
+    <string name="sign_in_title">Welcome back</string>
+    <string name="sign_in_subtitle">Log in to see scholarships you qualify for and track your deadlines.</string>
+    <string name="label_username">Username</string>
+    <string name="label_password">Password</string>
+    <string name="sample_username" translatable="false">alex.reyes</string>
+    <string name="sample_password" translatable="false">studyfund2026</string>
+    <string name="action_log_in">Log in</string>
+    <string name="error_username_required">Enter your username.</string>
+    <string name="error_password_required">Enter your password.</string>
+
+    <!-- Dashboard -->
+    <string name="greeting">Good morning,</string>
+    <string name="notification_count" translatable="false">3</string>
+    <string name="search_hint">Search scholarships and grants</string>
+    <string name="banner_title">You are eligible for 12 new opportunities</string>
+    <string name="banner_subtitle">Matched to your profile: BS Computer Science, 3rd year</string>
+    <string name="banner_action">Review my matches</string>
+    <string name="section_closing_soon">Closing soon</string>
+    <string name="action_see_all">See all</string>
+    <string name="section_categories">Browse by category</string>
+    <string name="cat_all">All</string>
+    <string name="cat_fulbright">Fulbright</string>
+    <string name="cat_stem">STEM</string>
+    <string name="cat_financial">Financial Need</string>
+    <string name="cat_merit">Merit-Based</string>
+    <string name="cat_abroad">Study Abroad</string>
+    <string name="recommended_count">Recommended for you (%1$d)</string>
+    <string name="category_count">%1$s (%2$d)</string>
+    <string name="no_results">No opportunities match your search. Try another keyword or category.</string>
+    <string name="filter_title">Filter opportunities</string>
+    <string name="filter_subtitle">Choose a category to show.</string>
+
+    <!-- Notifications -->
+    <string name="notifications_title">Notifications</string>
+    <string name="action_mark_all_read">Mark all as read</string>
+    <string name="notif_1">New ₱250,000 STEM Grant matching your profile was added!</string>
+    <string name="notif_1_time">5 min ago</string>
+    <string name="notif_2">Global STEM Excellence Grant closes in 2 days.</string>
+    <string name="notif_2_time">1 hour ago</string>
+    <string name="notif_3">Your CHED application needs 2 more documents.</string>
+    <string name="notif_3_time">Yesterday</string>
+
+    <!-- All opportunities -->
+    <string name="all_title">All opportunities</string>
+    <string name="all_subtitle">%1$d open opportunities, closing soonest first</string>
+
+    <!-- Opportunity details -->
+    <string name="details_title">Opportunity Details</string>
+    <string name="provided_by">Provided by %1$s</string>
+    <string name="metric_deadline">Deadline %1$s</string>
+    <string name="metric_match">Match</string>
+    <string name="eligible_title">You are eligible to apply</string>
+    <string name="eligible_body">You meet all 4 requirements based on your profile.</string>
+    <string name="block_about">About</string>
+    <string name="block_requirements">Requirements</string>
+    <string name="block_essay">Essay prompt</string>
+    <string name="block_benefits">Benefits</string>
+    <string name="block_documents">Document checklist</string>
+    <string name="block_how_to_apply">How to apply</string>
+    <string name="status_ready">Ready</string>
+    <string name="status_needed">Needed</string>
+    <string name="status_saved">Saved</string>
+    <string name="action_start_application">Start Application</string>
+    <string name="snack_saved">Saved to My Applications</string>
+    <string name="snack_removed">Removed from saved</string>
+    <string name="snack_started">Application started</string>
+    <string name="snack_already_started">This application is already in My Applications</string>
+
+    <!-- My applications -->
+    <string name="applications_title">My Applications</string>
+    <string name="tab_saved">Saved</string>
+    <string name="tab_in_progress">In Progress</string>
+    <string name="tab_submitted">Submitted</string>
+    <string name="tab_awarded">Awarded</string>
+    <plurals name="subtitle_saved">
+        <item quantity="one">%d saved opportunity</item>
+        <item quantity="other">%d saved opportunities</item>
+    </plurals>
+    <plurals name="subtitle_in_progress">
+        <item quantity="one">%d application in progress</item>
+        <item quantity="other">%d applications in progress</item>
+    </plurals>
+    <plurals name="subtitle_submitted">
+        <item quantity="one">%d submitted application</item>
+        <item quantity="other">%d submitted applications</item>
+    </plurals>
+    <string name="subtitle_awarded">%1$d awarded, %2$d under review</string>
+    <string name="subtitle_saved_empty">Nothing saved yet</string>
+    <string name="subtitle_in_progress_empty">Nothing in progress yet</string>
+    <string name="subtitle_submitted_empty">Nothing submitted yet</string>
+    <string name="subtitle_awarded_empty">No results yet</string>
+    <string name="docs_ready">Documents: %1$d of %2$d ready</string>
+    <string name="empty_saved_title">No saved opportunities yet</string>
+    <string name="empty_saved_message">Bookmark scholarships, grants, and internships from your dashboard to track them here.</string>
+    <string name="empty_in_progress_title">No applications in progress</string>
+    <string name="empty_in_progress_message">Start an application from any opportunity to track its documents here.</string>
+    <string name="empty_submitted_title">No submitted applications</string>
+    <string name="empty_submitted_message">Applications you send to providers will appear here once submitted.</string>
+    <string name="empty_awarded_title">No awards yet</string>
+    <string name="empty_awarded_message">Decisions on your submitted applications will show up here.</string>
+    <string name="action_browse">Browse opportunities</string>
+
+    <!-- Profile -->
+    <string name="profile_title">Profile</string>
+    <string name="profile_meta">Age 19 · Sample profile</string>
+    <string name="profile_documents_title">Document Requirements</string>
+    <string name="documents_verified">%1$d of %2$d documents verified</string>
+    <string name="snack_opening">Opening %1$s</string>
+
+    <!-- Settings -->
+    <string name="title_settings">Settings</string>
+    <string name="settings_group_account">Account</string>
+    <string name="settings_group_security">Account Security</string>
+    <string name="settings_group_general">General</string>
+    <string name="settings_group_management">Account Management</string>
+    <string name="row_personal_info">Personal Information</string>
+    <string name="row_change_password">Change Password</string>
+    <string name="row_notifications">Notifications</string>
+    <string name="row_appearance">Appearance</string>
+    <string name="row_language">Language</string>
+    <string name="row_privacy">Privacy Policy</string>
+    <string name="row_terms">Terms of Service</string>
+    <string name="row_help">Help and Support</string>
+    <string name="row_log_out">Log Out</string>
+    <string name="row_delete_account">Delete Account</string>
+    <string name="value_on">On</string>
+    <string name="value_off">Off</string>
+    <string name="snack_notifications_on">Notifications turned on</string>
+    <string name="snack_notifications_off">Notifications turned off</string>
+
+    <!-- Personal information -->
+    <string name="title_personal_info">Personal Information</string>
+    <string name="personal_intro">Keep your details accurate so your student profile stays up to date.</string>
+    <string name="personal_id_note">Your User ID cannot be edited.</string>
+    <string name="label_full_name">Full name</string>
+    <string name="label_age">Age</string>
+    <string name="sample_age" translatable="false">19</string>
+    <string name="helper_age">Enter your age in years.</string>
+    <string name="personal_note">Sample personal data shown for this design. Changes are not saved.</string>
+    <string name="action_save_changes">Save Changes</string>
+    <string name="error_name_required">Enter your full name.</string>
+    <string name="error_age_required">Enter a valid age.</string>
+    <string name="snack_profile_saved">Changes saved (sample only)</string>
+
+    <!-- Change password -->
+    <string name="title_change_password">Change Password</string>
+    <string name="password_intro">Use a strong, unique password to help protect your StudyFund account.</string>
+    <string name="label_current_password">Current password</string>
+    <string name="label_new_password">New password</string>
+    <string name="label_confirm_password">Confirm new password</string>
+    <string name="helper_new_password">At least 8 characters.</string>
+    <string name="password_tip">Combine letters, numbers and symbols. Avoid using your name, User ID or a password from another account.</string>
+    <string name="action_save_password">Save Password</string>
+    <string name="password_note">Sample password fields only. No account credentials are changed.</string>
+    <string name="error_current_required">Enter your current password.</string>
+    <string name="error_password_short">Use at least 8 characters.</string>
+    <string name="error_password_mismatch">Passwords do not match.</string>
+    <string name="snack_password_saved">Password updated (sample only)</string>
+
+    <!-- Appearance -->
+    <string name="title_appearance">Appearance</string>
+    <string name="appearance_intro">Choose how StudyFund looks on your device.</string>
+    <string name="appearance_light">Light</string>
+    <string name="appearance_light_desc">A bright background for everyday use.</string>
+    <string name="appearance_dark">Dark</string>
+    <string name="appearance_dark_desc">A darker background for low-light use.</string>
+    <string name="appearance_system">System Default</string>
+    <string name="appearance_system_desc">Match your device\'s appearance setting.</string>
+    <string name="appearance_footer">%1$s is currently selected. The choice shown here is a visual state only.</string>
+
+    <!-- Language -->
+    <string name="title_language">Language</string>
+    <string name="language_intro">Choose the language used for app menus and messages.</string>
+    <string name="language_english">English</string>
+    <string name="language_english_desc">App language</string>
+    <string name="language_filipino">Filipino</string>
+    <string name="language_filipino_desc">Wika ng app</string>
+    <string name="language_footer">%1$s is currently selected. Opportunity titles and documents remain in their original language.</string>
+
+    <!-- Privacy policy -->
+    <string name="title_privacy">Privacy Policy</string>
+    <string name="privacy_notice_title">Sample text · Not a legal policy</string>
+    <string name="privacy_notice_body">For layout review only. This placeholder does not describe a real privacy policy.</string>
+    <string name="privacy_footer">Replace with approved privacy information before publication.</string>
+    <string-array name="privacy_titles">
+        <item>Information in your profile</item>
+        <item>How information may be used</item>
+        <item>Your choices</item>
+        <item>Storage and deletion</item>
+    </string-array>
+    <string-array name="privacy_bodies">
+        <item>Sample text: Your profile may include your name, age, User ID and the documents you choose to upload for scholarship matching.</item>
+        <item>Sample text: Profile details may be used to suggest opportunities and to show the status of your documents and applications.</item>
+        <item>Sample text: You may review and update your personal details at any time from Settings, and choose which notifications you receive.</item>
+        <item>Sample text: Information may be kept while your account is active. Deleting your account removes your profile and uploaded documents.</item>
+    </string-array>
+
+    <!-- Terms -->
+    <string name="title_terms">Terms of Service</string>
+    <string name="terms_notice_title">Sample text · Not legal terms</string>
+    <string name="terms_notice_body">For layout review only. This placeholder is not a real agreement or terms of service.</string>
+    <string name="terms_footer">Replace with approved terms before publication.</string>
+    <string-array name="terms_titles">
+        <item>Using StudyFund</item>
+        <item>Your account</item>
+        <item>Opportunity information</item>
+        <item>Documents and support</item>
+    </string-array>
+    <string-array name="terms_bodies">
+        <item>Sample text: StudyFund helps students discover scholarships, grants and internships and keep track of their applications.</item>
+        <item>Sample text: You are responsible for keeping your login details private and your profile information accurate.</item>
+        <item>Sample text: Amounts, deadlines and requirements come from providers and may change. Always confirm details with the provider.</item>
+        <item>Sample text: Documents you upload are used only to check requirements. Contact support if a document status looks incorrect.</item>
+    </string-array>
+
+    <!-- Help and support -->
+    <string name="title_help">Help and Support</string>
+    <string name="help_intro">Find answers about your profile, documents and applications.</string>
+    <string name="help_faq_title">Frequently asked questions</string>
+    <string-array name="faq_questions">
+        <item>Why does a document need revision?</item>
+        <item>What does Pending Review mean?</item>
+        <item>Where can I track applications?</item>
+    </string-array>
+    <string-array name="faq_answers">
+        <item>A reviewer may need a clearer or complete copy. Open the document to read the guidance, then choose a replacement file.</item>
+        <item>Your document is waiting to be checked. You can view it while its status is pending.</item>
+        <item>Open Applications in the bottom navigation to see saved and submitted opportunities.</item>
+    </string-array>
+    <string name="help_more_title">Still need help?</string>
+    <string name="help_more_body">Include your User ID and the document name. Never share your password.</string>
+    <string name="action_contact_support">Contact Support</string>
+    <string name="help_contact_caption">Sample contact: support@studyfund.example</string>
+    <string name="snack_contact">Support request noted (sample only)</string>
+
+    <!-- Document details -->
+    <string name="title_document">Document Details</string>
+    <string name="document_type_label">DOCUMENT TYPE</string>
+    <string name="guidance_title">A clearer copy is needed</string>
+    <string name="guidance_body">The guardian\'s signature is not readable. Include every page, the signature and the notarization stamp in your replacement file.</string>
+    <string name="upload_title_replacement">Upload a replacement</string>
+    <string name="upload_title_new">Upload your document</string>
+    <string name="upload_none">No replacement file selected</string>
+    <string name="upload_none_new">No file selected</string>
+    <string name="action_choose_file">Choose File</string>
+    <string name="upload_formats">PDF, JPG or PNG · Maximum 5 MB</string>
+    <string name="upload_note">Sample file picker only. No file is uploaded or sent for review in this design.</string>
+    <string name="action_resubmit_document">Resubmit Document</string>
+    <string name="action_submit_document">Submit Document</string>
+    <string name="upload_selected_fallback">Selected file</string>
+    <string name="snack_resubmitted">Document submitted for review (sample only)</string>
+    <string name="snack_no_picker">No file picker is available on this device</string>
+
+    <!-- Delete account -->
+    <string name="delete_title">Delete your account?</string>
+    <string name="delete_body">Your student profile, uploaded documents and saved opportunities will be permanently removed. You will lose access to your application history.</string>
+    <string name="delete_warning">This cannot be undone. Your account will not be recoverable.</string>
+    <string name="action_delete_account">Delete Account</string>
+</resources>

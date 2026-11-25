@@ -1,0 +1,361 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <!-- Header -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/header_height"
+        android:paddingStart="@dimen/screen_padding"
+        android:paddingEnd="@dimen/screen_padding">
+
+        <ImageButton
+            android:id="@+id/btn_back"
+            style="@style/Widget.StudyFund.IconButton.Circle"
+            android:layout_gravity="start|center_vertical"
+            android:contentDescription="@string/cd_back"
+            android:src="@drawable/ic_arrow_left" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="@string/details_title"
+            android:textAppearance="@style/Text.CardTitle" />
+
+        <ImageButton
+            android:id="@+id/btn_bookmark_top"
+            style="@style/Widget.StudyFund.IconButton.Circle"
+            android:layout_gravity="end|center_vertical"
+            android:contentDescription="@string/cd_bookmark"
+            android:src="@drawable/ic_bookmark" />
+    </FrameLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/screen_padding"
+            android:paddingTop="4dp"
+            android:paddingEnd="@dimen/screen_padding"
+            android:paddingBottom="16dp">
+
+            <!-- Title block -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <include layout="@layout/view_logo" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="14dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tv_title"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="@style/Text.H2" />
+
+                    <TextView
+                        android:id="@+id/tv_provider"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:textAppearance="@style/Text.BodySmall" />
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/tv_type"
+                            style="@style/Widget.StudyFund.Badge"
+                            android:backgroundTint="@color/primary_tint"
+                            android:textColor="@color/primary" />
+
+                        <TextView
+                            android:id="@+id/tv_saved_badge"
+                            style="@style/Widget.StudyFund.Badge"
+                            android:layout_marginStart="6dp"
+                            android:backgroundTint="@color/accent_tint"
+                            android:text="@string/status_saved"
+                            android:textColor="@color/accent_strong"
+                            android:visibility="gone" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Key metrics -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_input"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <TextView
+                        android:id="@+id/tv_metric_amount_label"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:maxLines="1"
+                        android:textAppearance="@style/Text.Overline" />
+
+                    <TextView
+                        android:id="@+id/tv_metric_amount"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:textAppearance="@style/Text.Metric"
+                        android:textColor="@color/primary" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_input"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <TextView
+                        android:id="@+id/tv_metric_deadline_label"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:maxLines="1"
+                        android:textAppearance="@style/Text.Overline" />
+
+                    <TextView
+                        android:id="@+id/tv_metric_deadline"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:maxLines="1"
+                        android:textAppearance="@style/Text.Metric" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_input"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:maxLines="1"
+                        android:text="@string/metric_match"
+                        android:textAppearance="@style/Text.Overline" />
+
+                    <TextView
+                        android:id="@+id/tv_metric_match"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:maxLines="1"
+                        android:textAppearance="@style/Text.Metric"
+                        android:textColor="@color/accent_strong" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Eligibility status -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_round_md"
+                android:backgroundTint="@color/accent_tint"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="16dp"
+                android:paddingTop="14dp"
+                android:paddingEnd="16dp"
+                android:paddingBottom="14dp">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_circle_check"
+                    app:tint="@color/accent_strong" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/eligible_title"
+                        android:textAppearance="@style/Text.Strong"
+                        android:textColor="@color/accent_strong" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="@string/eligible_body"
+                        android:textAppearance="@style/Text.BodySmall" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- About -->
+            <LinearLayout
+                style="@style/Widget.StudyFund.Block"
+                android:layout_marginTop="16dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/block_about"
+                    android:textAppearance="@style/Text.BlockTitle" />
+
+                <TextView
+                    android:id="@+id/tv_about"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:lineSpacingExtra="3dp"
+                    android:textAppearance="@style/Text.Body" />
+            </LinearLayout>
+
+            <!-- Requirements -->
+            <LinearLayout
+                android:id="@+id/ll_requirements"
+                style="@style/Widget.StudyFund.Block"
+                android:layout_marginTop="16dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/block_requirements"
+                    android:textAppearance="@style/Text.BlockTitle" />
+            </LinearLayout>
+
+            <!-- Essay prompt -->
+            <LinearLayout
+                style="@style/Widget.StudyFund.Block"
+                android:layout_marginTop="16dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/block_essay"
+                    android:textAppearance="@style/Text.BlockTitle" />
+
+                <TextView
+                    android:id="@+id/tv_essay"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_round_sm"
+                    android:backgroundTint="@color/primary_tint"
+                    android:lineSpacingExtra="3dp"
+                    android:paddingStart="14dp"
+                    android:paddingTop="12dp"
+                    android:paddingEnd="14dp"
+                    android:paddingBottom="12dp"
+                    android:textAppearance="@style/Text.Body"
+                    android:textColor="@color/primary" />
+            </LinearLayout>
+
+            <!-- Benefits -->
+            <LinearLayout
+                android:id="@+id/ll_benefits"
+                style="@style/Widget.StudyFund.Block"
+                android:layout_marginTop="16dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/block_benefits"
+                    android:textAppearance="@style/Text.BlockTitle" />
+            </LinearLayout>
+
+            <!-- Document checklist -->
+            <LinearLayout
+                android:id="@+id/ll_documents"
+                style="@style/Widget.StudyFund.Block"
+                android:layout_marginTop="16dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/block_documents"
+                    android:textAppearance="@style/Text.BlockTitle" />
+            </LinearLayout>
+
+            <!-- How to apply -->
+            <LinearLayout
+                android:id="@+id/ll_steps"
+                style="@style/Widget.StudyFund.Block"
+                android:layout_marginTop="16dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/block_how_to_apply"
+                    android:textAppearance="@style/Text.BlockTitle" />
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- Fixed action bar -->
+    <LinearLayout
+        android:id="@+id/action_bar_bottom"
+        android:layout_width="match_parent"
+        android:layout_height="76dp"
+        android:background="@drawable/bg_bottom_bar"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/screen_padding"
+        android:paddingEnd="@dimen/screen_padding">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_start"
+            style="@style/Widget.StudyFund.Button.Primary"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/button_height"
+            android:layout_weight="1"
+            android:text="@string/action_start_application" />
+
+        <ImageButton
+            android:id="@+id/btn_bookmark_bottom"
+            style="@style/Widget.StudyFund.IconButton.Square"
+            android:layout_marginStart="12dp"
+            android:contentDescription="@string/cd_bookmark"
+            android:src="@drawable/ic_bookmark" />
+    </LinearLayout>
+</LinearLayout>

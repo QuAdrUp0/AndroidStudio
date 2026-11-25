@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <include layout="@layout/include_header_back" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/screen_padding"
+            android:paddingTop="4dp"
+            android:paddingEnd="@dimen/screen_padding"
+            android:paddingBottom="24dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/settings_group_account"
+                android:textAppearance="@style/Text.GroupTitle" />
+
+            <LinearLayout
+                android:id="@+id/group_account"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_input"
+                android:orientation="vertical"
+                android:padding="@dimen/stroke" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/gap_section"
+                android:text="@string/settings_group_security"
+                android:textAppearance="@style/Text.GroupTitle" />
+
+            <LinearLayout
+                android:id="@+id/group_security"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_input"
+                android:orientation="vertical"
+                android:padding="@dimen/stroke" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/gap_section"
+                android:text="@string/settings_group_general"
+                android:textAppearance="@style/Text.GroupTitle" />
+
+            <LinearLayout
+                android:id="@+id/group_general"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_input"
+                android:orientation="vertical"
+                android:padding="@dimen/stroke" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/gap_section"
+                android:text="@string/settings_group_management"
+                android:textAppearance="@style/Text.GroupTitle" />
+
+            <LinearLayout
+                android:id="@+id/group_management"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_input"
+                android:orientation="vertical"
+                android:padding="@dimen/stroke" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
