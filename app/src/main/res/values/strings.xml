@@ -43,6 +43,7 @@
     <string name="action_log_in">Log in</string>
     <string name="error_username_required">Enter your username.</string>
     <string name="error_password_required">Enter your password.</string>
+    <string name="toast_logged_in">Logged in as %1$s</string>
 
     <!-- Dashboard -->
     <string name="greeting_morning">Good morning,</string>

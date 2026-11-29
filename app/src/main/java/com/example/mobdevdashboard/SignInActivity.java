@@ -10,6 +10,7 @@ import android.view.animation.PathInterpolator;
 import android.view.inputmethod.EditorInfo;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -104,6 +105,10 @@ public class SignInActivity extends AppCompatActivity {
         tilUsername.setError(userEmpty ? getString(R.string.error_username_required) : null);
         tilPassword.setError(passEmpty ? getString(R.string.error_password_required) : null);
         if (userEmpty || passEmpty) return;
+
+        // Toast, not Snackbar: it outlives this screen's finish() and shows over the next one.
+        Toast.makeText(this, getString(R.string.toast_logged_in, text(etUsername)),
+                Toast.LENGTH_SHORT).show();
 
         // A fresh account (first login, or after Log Out) answers the background survey first.
         if (SampleData.surveyAnswered) {
