@@ -7,12 +7,14 @@ import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import androidx.core.widget.ImageViewCompat;
 import androidx.core.widget.NestedScrollView;
 
+import com.example.mobdevdashboard.data.HolidayApi;
 import com.example.mobdevdashboard.data.SampleData;
 import com.example.mobdevdashboard.model.ApplicationItem;
 import com.example.mobdevdashboard.model.Opportunity;
@@ -21,8 +23,11 @@ import com.example.mobdevdashboard.util.Ui;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 /**
  * Details for one opportunity. The bottom button follows the application's stage:
@@ -31,6 +36,8 @@ import java.util.List;
 public class OpportunityDetailsActivity extends AppCompatActivity {
 
     public static final String EXTRA_ID = "opportunity_id";
+    /** Holidays listed in the card; the rest are summarized as "+ N more". */
+    private static final int MAX_HOLIDAYS = 5;
 
     private Opportunity opportunity;
     private ImageButton bookmarkTop, bookmarkBottom;
@@ -61,6 +68,8 @@ public class OpportunityDetailsActivity extends AppCompatActivity {
         documents = findViewById(R.id.ll_documents);
 
         bindContent();
+        findViewById(R.id.btn_holidays_retry).setOnClickListener(v -> loadHolidays());
+        loadHolidays();
 
         View.OnClickListener toggle = v -> {
             boolean saved = SampleData.toggleSaved(opportunity.id);
@@ -95,6 +104,76 @@ public class OpportunityDetailsActivity extends AppCompatActivity {
             }
             bindState();
         });
+    }
+
+    // ---------------------------------------------------------------- Lab 6: holidays API
+
+    /**
+     * Fills the "Holidays before the deadline" card from the Nager.Date API.
+     * The full integration (endpoint, key, threading, parsing, errors) is documented
+     * at the top of {@link HolidayApi}; this method only shows the loading, result and
+     * error states.
+     */
+    private void loadHolidays() {
+        TextView summary = findViewById(R.id.tv_holidays_summary);
+        View progress = findViewById(R.id.pb_holidays);
+        View retry = findViewById(R.id.btn_holidays_retry);
+        LinearLayout rows = findViewById(R.id.ll_holidays);
+
+        rows.removeAllViews();
+        retry.setVisibility(View.GONE);
+        progress.setVisibility(View.VISIBLE);
+        summary.setText(R.string.holidays_loading);
+
+        HolidayApi.fetch(new HolidayApi.Callback() {
+            /** Success: keep holidays up to the deadline and list the first few. */
+            @Override
+            public void onSuccess(List<HolidayApi.Holiday> all) {
+                if (isFinishing() || isDestroyed()) return; // the student already left
+                progress.setVisibility(View.GONE);
+                boolean open = HolidayApi.deadlineBound(opportunity.dueDate) == null;
+                List<HolidayApi.Holiday> holidays = HolidayApi.beforeDeadline(all, opportunity.dueDate);
+                ((TextView) findViewById(R.id.tv_holidays_title))
+                        .setText(open ? R.string.holidays_title_open : R.string.holidays_title);
+                if (holidays.isEmpty()) {
+                    summary.setText(R.string.holidays_empty);
+                    return;
+                }
+                summary.setText(open ? getString(R.string.holidays_summary_open)
+                        : getResources().getQuantityString(R.plurals.holidays_summary,
+                        holidays.size(), holidays.size(), opportunity.dueDate));
+                int shown = Math.min(MAX_HOLIDAYS, holidays.size());
+                for (int i = 0; i < shown; i++) addBullet(rows, holidayRow(holidays.get(i)));
+                if (!open && holidays.size() > shown) {
+                    addBullet(rows, getString(R.string.holidays_more, holidays.size() - shown));
+                }
+            }
+
+            /** Failure (no connection, bad response, bad JSON): message, Retry and a Toast. */
+            @Override
+            public void onError(String reason) {
+                if (isFinishing() || isDestroyed()) return;
+                progress.setVisibility(View.GONE);
+                summary.setText(R.string.holidays_error);
+                retry.setVisibility(View.VISIBLE);
+                Toast.makeText(OpportunityDetailsActivity.this, R.string.toast_holidays_failed,
+                        Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+
+    /** "Thu, Mar 25 · Maundy Thursday (Huwebes Santo)". */
+    private String holidayRow(HolidayApi.Holiday h) {
+        String day = h.date;
+        try {
+            day = new SimpleDateFormat("EEE, MMM d", Locale.US)
+                    .format(new SimpleDateFormat("yyyy-MM-dd", Locale.US).parse(h.date));
+        } catch (ParseException ignored) {
+            // keep the ISO date if the API ever sends another format
+        }
+        boolean showLocal = !h.localName.isEmpty() && !h.localName.equals(h.name);
+        return getString(R.string.holiday_row, day,
+                showLocal ? h.name + " (" + h.localName + ")" : h.name);
     }
 
     private void start() {

@@ -357,4 +357,21 @@
         <item quantity="one">%d selected</item>
         <item quantity="other">%d selected</item>
     </plurals>
+
+    <!-- Lab 6: public holidays card (Nager.Date API) -->
+    <string name="holidays_title">Holidays before the deadline</string>
+    <string name="holidays_title_open">Upcoming public holidays</string>
+    <string name="holidays_loading">Loading Philippine public holidays…</string>
+    <plurals name="holidays_summary">
+        <item quantity="one">%1$d public holiday before %2$s. Government offices are closed that day, so plan paper submissions around it.</item>
+        <item quantity="other">%1$d public holidays before %2$s. Government offices are closed on these days, so plan paper submissions around them.</item>
+    </plurals>
+    <string name="holidays_summary_open">Government offices are closed on these days, so plan paper submissions around them.</string>
+    <string name="holidays_more">+ %1$d more before the deadline</string>
+    <string name="holidays_empty">No public holidays before this deadline.</string>
+    <string name="holidays_error">Couldn\'t load holidays. Check your connection and try again.</string>
+    <string name="toast_holidays_failed">Couldn\'t reach the holiday service</string>
+    <string name="holidays_source">Source: Nager.Date public holiday API</string>
+    <string name="holiday_row">%1$s · %2$s</string>
+    <string name="action_retry">Retry</string>
 </resources>
