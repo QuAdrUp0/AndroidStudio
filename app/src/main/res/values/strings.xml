@@ -19,10 +19,22 @@
     <string name="user_id">STU-2026-001</string>
     <string name="percent_value">%1$d%%</string>
     <string name="match_badge">%1$d%% match</string>
+    <string name="badge_not_eligible">Not eligible</string>
+    <string name="badge_exclusive">Can\'t combine</string>
+    <string name="exclusive_title">Can\'t be combined with other aid</string>
+    <string name="exclusive_gov">Can\'t be held with other Philippine government scholarships such as CHED, DOST, OWWA and TES/TDP.</string>
+    <string name="exclusive_any">Can\'t be held with any other scholarship or financial assistance.</string>
+    <string name="exclusive_full">Can\'t be held with another full scholarship.</string>
+    <string name="conflict_title">Conflicts with your applications</string>
+    <string name="conflict_also_applying">You\'re also applying to %1$s.</string>
+    <string name="conflict_dialog_title">You can\'t hold both</string>
+    <string name="conflict_dialog_body">You\'re already applying to %1$s. If both are awarded, you can keep only one.</string>
+    <string name="action_start_anyway">Start anyway</string>
 
     <!-- Sign in -->
     <string name="brand_initials">SF</string>
     <string name="sign_in_title">Welcome back</string>
+    <string name="sign_in_providers">%1$d Philippine programs from CHED, DOST, OWWA and more</string>
     <string name="sign_in_subtitle">Log in to see scholarships you qualify for and track your deadlines.</string>
     <string name="label_username">Username</string>
     <string name="label_password">Password</string>
@@ -33,12 +45,32 @@
     <string name="error_password_required">Enter your password.</string>
 
     <!-- Dashboard -->
-    <string name="greeting">Good morning,</string>
-    <string name="notification_count" translatable="false">3</string>
+    <string name="greeting_morning">Good morning,</string>
+    <string name="greeting_afternoon">Good afternoon,</string>
+    <string name="greeting_evening">Good evening,</string>
+    <string name="notification_count" translatable="false">2</string>
     <string name="search_hint">Search scholarships and grants</string>
-    <string name="banner_title">You are eligible for 12 new opportunities</string>
+    <plurals name="banner_eligible">
+        <item quantity="one">You may qualify for %d opportunity</item>
+        <item quantity="other">You may qualify for %d opportunities</item>
+    </plurals>
     <string name="banner_subtitle">Matched to your profile: BS Computer Science, 3rd year</string>
     <string name="banner_action">Review my matches</string>
+    <string name="banner_resume_title">Pick up where you left off</string>
+    <string name="banner_resume_docs">%1$s · %2$d of %3$d documents ready</string>
+    <string name="banner_resume_ready">%1$s · Ready to submit</string>
+    <string name="banner_resume_action">Continue application</string>
+    <plurals name="banner_submitted_title">
+        <item quantity="one">%d application submitted</item>
+        <item quantity="other">%d applications submitted</item>
+    </plurals>
+    <plurals name="banner_submitted_more">
+        <item quantity="one">%d more match to explore</item>
+        <item quantity="other">%d more matches to explore</item>
+    </plurals>
+    <string name="banner_submitted_all">You\'ve applied to every match</string>
+    <string name="action_view">View</string>
+    <string name="action_clear_search">Clear search</string>
     <string name="section_closing_soon">Closing soon</string>
     <string name="action_see_all">See all</string>
     <string name="section_categories">Browse by category</string>
@@ -57,12 +89,10 @@
     <!-- Notifications -->
     <string name="notifications_title">Notifications</string>
     <string name="action_mark_all_read">Mark all as read</string>
-    <string name="notif_1">New ₱250,000 STEM Grant matching your profile was added!</string>
+    <string name="notif_1">GBF STEM College Scholarship matches your profile.</string>
     <string name="notif_1_time">5 min ago</string>
-    <string name="notif_2">Global STEM Excellence Grant closes in 2 days.</string>
+    <string name="notif_2">An OWWA scholarship round may be open now. Check if you qualify.</string>
     <string name="notif_2_time">1 hour ago</string>
-    <string name="notif_3">Your CHED application needs 2 more documents.</string>
-    <string name="notif_3_time">Yesterday</string>
 
     <!-- All opportunities -->
     <string name="all_title">All opportunities</string>
@@ -72,9 +102,11 @@
     <string name="details_title">Opportunity Details</string>
     <string name="provided_by">Provided by %1$s</string>
     <string name="metric_deadline">Deadline %1$s</string>
+    <string name="metric_next_deadline">Next deadline</string>
     <string name="metric_match">Match</string>
     <string name="eligible_title">You are eligible to apply</string>
-    <string name="eligible_body">You meet all 4 requirements based on your profile.</string>
+    <string name="eligible_check_title">You may qualify</string>
+    <string name="not_eligible_title">Not eligible with your profile</string>
     <string name="block_about">About</string>
     <string name="block_requirements">Requirements</string>
     <string name="block_essay">Essay prompt</string>
@@ -88,7 +120,14 @@
     <string name="snack_saved">Saved to My Applications</string>
     <string name="snack_removed">Removed from saved</string>
     <string name="snack_started">Application started</string>
-    <string name="snack_already_started">This application is already in My Applications</string>
+    <string name="action_submit_application">Submit Application</string>
+    <string name="action_application_submitted">Application Submitted</string>
+    <string name="snack_submitted">Application submitted</string>
+    <string name="checklist_hint">Tap a document when it\'s ready.</string>
+    <plurals name="snack_docs_needed">
+        <item quantity="one">Mark %d more document as Ready first</item>
+        <item quantity="other">Mark %d more documents as Ready first</item>
+    </plurals>
 
     <!-- My applications -->
     <string name="applications_title">My Applications</string>
@@ -112,8 +151,9 @@
     <string name="subtitle_saved_empty">Nothing saved yet</string>
     <string name="subtitle_in_progress_empty">Nothing in progress yet</string>
     <string name="subtitle_submitted_empty">Nothing submitted yet</string>
-    <string name="subtitle_awarded_empty">No results yet</string>
+    <string name="subtitle_awarded_empty">No decisions yet</string>
     <string name="docs_ready">Documents: %1$d of %2$d ready</string>
+    <string name="docs_needed">Documents: %1$d needed</string>
     <string name="empty_saved_title">No saved opportunities yet</string>
     <string name="empty_saved_message">Bookmark scholarships, grants, and internships from your dashboard to track them here.</string>
     <string name="empty_in_progress_title">No applications in progress</string>
@@ -280,4 +320,40 @@
     <string name="delete_body">Your student profile, uploaded documents and saved opportunities will be permanently removed. You will lose access to your application history.</string>
     <string name="delete_warning">This cannot be undone. Your account will not be recoverable.</string>
     <string name="action_delete_account">Delete Account</string>
+
+    <!-- Background survey (same order as SampleData.BG_*) -->
+    <string name="survey_title">Tell us about your background</string>
+    <string name="survey_body">Some scholarships give priority to these groups. Your answers stay on this phone and only change which programs we show you. All questions are optional.</string>
+    <string name="survey_hint">Tick every group that applies to you.</string>
+    <string-array name="bg_titles">
+        <item>Indigenous People</item>
+        <item>Person with disability</item>
+        <item>Solo Parent</item>
+        <item>4Ps beneficiary</item>
+        <item>Farmer and Fisher Family</item>
+        <item>OFW Family</item>
+    </string-array>
+    <string-array name="bg_descriptions">
+        <item>You belong to an Indigenous Peoples community.</item>
+        <item>You have a disability, with or without a PWD ID.</item>
+        <item>You are raising a child on your own.</item>
+        <item>Your household is in the Pantawid Pamilyang Pilipino Program.</item>
+        <item>A parent or guardian is a small farmer, fisher or agrarian reform beneficiary.</item>
+        <item>A parent or guardian works abroad as an OFW.</item>
+    </string-array>
+    <string name="bg_none_title">None of these apply to me</string>
+    <string name="bg_none_description">You can change this later in Settings.</string>
+    <string name="action_continue">Continue</string>
+    <string name="action_skip_for_now">Skip for now</string>
+    <string name="snack_background_saved">Background updated</string>
+    <string name="row_background">Background survey</string>
+    <string name="profile_background_label">Background</string>
+    <string name="bg_none">None</string>
+    <string name="bg_none_long">None of these groups</string>
+    <string name="bg_not_answered">Not answered</string>
+    <string name="bg_take_survey">Not answered · Take the survey</string>
+    <plurals name="bg_selected_count">
+        <item quantity="one">%d selected</item>
+        <item quantity="other">%d selected</item>
+    </plurals>
 </resources>

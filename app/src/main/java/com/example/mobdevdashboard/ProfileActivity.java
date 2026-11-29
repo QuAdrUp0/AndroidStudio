@@ -34,8 +34,8 @@ public class ProfileActivity extends AppCompatActivity {
 
         findViewById(R.id.btn_settings).setOnClickListener(v ->
                 startActivity(new Intent(this, SettingsActivity.class)));
-
-        bindDocuments();
+        findViewById(R.id.row_background).setOnClickListener(v ->
+                startActivity(new Intent(this, SurveyActivity.class)));
 
         // System back returns to the dashboard.
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
@@ -44,6 +44,14 @@ public class ProfileActivity extends AppCompatActivity {
                 BottomNavHelper.goHome(ProfileActivity.this);
             }
         });
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // Rebuilt every time: an upload on Document Details changes a row's status.
+        bindDocuments();
+        ((TextView) findViewById(R.id.tv_background)).setText(Ui.backgroundSummary(this, true));
     }
 
     private void bindDocuments() {
@@ -60,6 +68,7 @@ public class ProfileActivity extends AppCompatActivity {
         ((LinearProgressIndicator) findViewById(R.id.progress_verified)).setProgressCompat(percent, false);
 
         LinearLayout container = findViewById(R.id.ll_documents);
+        container.removeAllViews();
         for (int i = 0; i < documents.size(); i++) {
             DocumentItem d = documents.get(i);
             View row = getLayoutInflater().inflate(R.layout.item_document_row, container, false);

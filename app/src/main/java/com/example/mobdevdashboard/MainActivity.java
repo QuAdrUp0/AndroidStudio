@@ -17,20 +17,25 @@ import android.widget.TextView;
 import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.core.widget.NestedScrollView;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.mobdevdashboard.adapter.FeaturedAdapter;
 import com.example.mobdevdashboard.adapter.OpportunityAdapter;
 import com.example.mobdevdashboard.data.SampleData;
+import com.example.mobdevdashboard.model.ApplicationItem;
 import com.example.mobdevdashboard.model.Opportunity;
 import com.example.mobdevdashboard.util.BottomNavHelper;
 import com.example.mobdevdashboard.util.Ui;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.android.material.chip.Chip;
 import com.google.android.material.chip.ChipGroup;
+import com.google.android.material.progressindicator.LinearProgressIndicator;
 import com.google.android.material.radiobutton.MaterialRadioButton;
 
+import java.util.Calendar;
 import java.util.List;
 
 /** Dashboard: search, eligibility banner, closing-soon carousel, category chips and the filtered list. */
@@ -43,20 +48,25 @@ public class MainActivity extends AppCompatActivity implements OpportunityAdapte
     };
 
     private static final int[] NOTIFICATION_ICONS = {
-            R.drawable.ic_bell, R.drawable.ic_clock, R.drawable.ic_file_text
+            R.drawable.ic_bell, R.drawable.ic_clock
     };
     private static final int[] NOTIFICATION_MESSAGES = {
-            R.string.notif_1, R.string.notif_2, R.string.notif_3
+            R.string.notif_1, R.string.notif_2
     };
     private static final int[] NOTIFICATION_TIMES = {
-            R.string.notif_1_time, R.string.notif_2_time, R.string.notif_3_time
+            R.string.notif_1_time, R.string.notif_2_time
     };
-    private static final boolean[] NOTIFICATION_UNREAD = {true, true, false};
-    private static final String[] NOTIFICATION_TARGETS = {"c6", "c6", "c1"};
+    private static final boolean[] NOTIFICATION_UNREAD = {true, true};
+    private static final String[] NOTIFICATION_TARGETS = {"gbf", "owwa"};
 
     private NestedScrollView scroll;
     private ChipGroup chipGroup;
-    private TextView listTitle, noResults, bellCount;
+    private TextView listTitle, bellCount, greeting;
+    private TextView bannerTitle, bannerSubtitle, bannerAction;
+    private ImageView bannerIcon;
+    private LinearProgressIndicator bannerProgress;
+    private View banner, noResults;
+    private RecyclerView featured;
     private OpportunityAdapter adapter;
 
     private String category = SampleData.CAT_ALL;
@@ -71,12 +81,17 @@ public class MainActivity extends AppCompatActivity implements OpportunityAdapte
         scroll = findViewById(R.id.scroll);
         chipGroup = findViewById(R.id.chip_group);
         listTitle = findViewById(R.id.tv_list_title);
-        noResults = findViewById(R.id.tv_no_results);
+        noResults = findViewById(R.id.ll_no_results);
         bellCount = findViewById(R.id.tv_bell_count);
+        greeting = findViewById(R.id.tv_greeting);
+        featured = findViewById(R.id.rv_featured);
+        banner = findViewById(R.id.card_banner);
+        bannerIcon = findViewById(R.id.iv_banner_icon);
+        bannerTitle = findViewById(R.id.tv_banner_title);
+        bannerSubtitle = findViewById(R.id.tv_banner_subtitle);
+        bannerAction = findViewById(R.id.tv_banner_action);
+        bannerProgress = findViewById(R.id.pb_banner);
 
-        // Closing soon carousel
-        RecyclerView featured = findViewById(R.id.rv_featured);
-        featured.setAdapter(new FeaturedAdapter(SampleData.getFeatured(), this::onOpen));
 
         // Filtered opportunity list
         RecyclerView list = findViewById(R.id.rv_opportunities);
@@ -113,7 +128,13 @@ public class MainActivity extends AppCompatActivity implements OpportunityAdapte
 
         findViewById(R.id.btn_filter).setOnClickListener(v -> showFilterSheet());
         findViewById(R.id.btn_bell).setOnClickListener(this::showNotifications);
-        findViewById(R.id.card_banner).setOnClickListener(v -> scrollToList());
+        findViewById(R.id.btn_clear_search).setOnClickListener(v -> {
+            search.setText("");
+            search.clearFocus();
+            WindowCompat.getInsetsController(getWindow(), search).hide(WindowInsetsCompat.Type.ime());
+            chipGroup.check(R.id.chip_all);
+            scrollChipIntoView(findViewById(R.id.chip_all));
+        });
         findViewById(R.id.btn_see_all).setOnClickListener(v ->
                 startActivity(new Intent(this, AllOpportunitiesActivity.class)));
 
@@ -129,9 +150,48 @@ public class MainActivity extends AppCompatActivity implements OpportunityAdapte
     @Override
     protected void onResume() {
         super.onResume();
-        // Bookmarks may have changed on another screen.
+        // Bookmarks and survey verdicts may have changed on another screen.
+        featured.setAdapter(new FeaturedAdapter(SampleData.getFeatured(), this::onOpen));
         refreshList();
         bellCount.setVisibility(SampleData.notificationsRead ? View.GONE : View.VISIBLE);
+        int hour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY);
+        greeting.setText(hour >= 5 && hour < 12 ? R.string.greeting_morning
+                : hour >= 12 && hour < 18 ? R.string.greeting_afternoon : R.string.greeting_evening);
+        bindBanner();
+    }
+
+    /** Resume an In Progress application first, then acknowledge submissions, else show the matches. */
+    private void bindBanner() {
+        ApplicationItem next = SampleData.latestInProgress();
+        if (next != null) {
+            bannerIcon.setImageResource(R.drawable.ic_file_text);
+            bannerTitle.setText(R.string.banner_resume_title);
+            bannerSubtitle.setText(next.docsReady == next.docsTotal
+                    ? getString(R.string.banner_resume_ready, next.title)
+                    : getString(R.string.banner_resume_docs, next.title, next.docsReady, next.docsTotal));
+            bannerAction.setText(R.string.banner_resume_action);
+            bannerProgress.setVisibility(View.VISIBLE);
+            bannerProgress.setProgressCompat(next.percent(), true);
+            banner.setOnClickListener(v -> Ui.openDetails(this, next.opportunityId));
+            return;
+        }
+
+        bannerIcon.setImageResource(R.drawable.ic_circle_check);
+        bannerAction.setText(R.string.banner_action);
+        bannerProgress.setVisibility(View.GONE);
+        banner.setOnClickListener(v -> scrollToList());
+        int submitted = SampleData.getApplications(ApplicationItem.TAB_SUBMITTED).size();
+        if (submitted > 0) {
+            int left = SampleData.unstartedCount();
+            bannerTitle.setText(getResources().getQuantityString(
+                    R.plurals.banner_submitted_title, submitted, submitted));
+            bannerSubtitle.setText(left == 0 ? getString(R.string.banner_submitted_all)
+                    : getResources().getQuantityString(R.plurals.banner_submitted_more, left, left));
+        } else {
+            int matches = SampleData.qualifyingCount();
+            bannerTitle.setText(getResources().getQuantityString(R.plurals.banner_eligible, matches, matches));
+            bannerSubtitle.setText(R.string.banner_subtitle);
+        }
     }
 
     private void refreshList() {
@@ -240,6 +300,6 @@ public class MainActivity extends AppCompatActivity implements OpportunityAdapte
 
     @Override
     public void onBookmarkToggled(Opportunity opportunity, boolean saved) {
-        Ui.snack(this, getString(saved ? R.string.snack_saved : R.string.snack_removed));
+        Ui.snackSaved(this, opportunity.id, saved);
     }
 }

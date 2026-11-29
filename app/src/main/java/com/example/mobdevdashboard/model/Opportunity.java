@@ -6,6 +6,20 @@ import java.util.List;
 /** A scholarship, grant or internship shown on the dashboard and details screen. */
 public class Opportunity {
 
+    /** Eligibility verdicts for the sample student, best first (filter() sorts by this). */
+    public static final int ELIGIBLE = 0;
+    public static final int CHECK = 1;
+    public static final int NOT_ELIGIBLE = 2;
+
+    /** Stacking rules: what this program can't be held together with. */
+    public static final int EXCL_NONE = 0;
+    /** No other Philippine national-government scholarship or aid. */
+    public static final int EXCL_GOV = 1;
+    /** No other scholarship or financial aid at all. */
+    public static final int EXCL_ANY = 2;
+    /** No other full scholarship. */
+    public static final int EXCL_FULL = 3;
+
     public final String id;
     public final String initials;
     public final int logoColor;
@@ -20,15 +34,25 @@ public class Opportunity {
     public final String metricLabel;
     /** Value for the amount metric box, e.g. "₱60,000". */
     public final String metricValue;
-    public final int match;
+    /** Not final: background survey answers can change it (see SampleData.applyBackground). */
+    public int match;
     public final String deadlineLabel;
     public final int deadlineVariant;
-    /** Full due date, e.g. "Dec 15, 2026". */
+    /** Full due date ("Dec 15, 2026"), an expected month ("Feb 2027") or "Varies". */
     public final String dueDate;
     public final List<String> categories;
 
+    /** A Philippine national-government program (CHED, DOST, OWWA, Landbank...). */
+    public boolean government;
+    /** Covers full tuition or full funding (matters for EXCL_FULL). */
+    public boolean fullScholarship;
+    public int exclusivity = EXCL_NONE;
+    public int eligibility;
+    /** One line explaining the verdict, shown on the details screen. */
+    public String eligibilityNote;
     public String about;
     public String[] requirements;
+    /** Null when the program publishes no essay prompt. */
     public String essayPrompt;
     public String[] benefits;
     public String[] documentNames;
@@ -62,10 +86,28 @@ public class Opportunity {
         return comma > 0 ? dueDate.substring(0, comma) : dueDate;
     }
 
-    /** "2026" from "Dec 15, 2026". */
+    /** "2026" from "Dec 15, 2026"; empty for an expected window like "Feb 2027". */
     public String dueYear() {
         int comma = dueDate.indexOf(',');
         return comma > 0 ? dueDate.substring(comma + 1).trim() : "";
+    }
+
+    /** True when the two programs can't be held at the same time, under either one's rule. */
+    public boolean conflictsWith(Opportunity other) {
+        return excludes(this, other) || excludes(other, this);
+    }
+
+    private static boolean excludes(Opportunity a, Opportunity b) {
+        switch (a.exclusivity) {
+            case EXCL_ANY:
+                return true;
+            case EXCL_GOV:
+                return b.government;
+            case EXCL_FULL:
+                return b.fullScholarship;
+            default:
+                return false;
+        }
     }
 
     public int documentsReadyCount() {

@@ -14,7 +14,8 @@ public class ApplicationItem {
     public final int logoColor;
     public final String title;
     public final String provider;
-    public final int docsReady;
+    /** Not final: it changes as the user ticks documents on an In Progress application. */
+    public int docsReady;
     public final int docsTotal;
     public final String dateLine;
     public final String statusLabel;

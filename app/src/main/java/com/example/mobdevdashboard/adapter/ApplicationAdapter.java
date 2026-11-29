@@ -52,7 +52,12 @@ public class ApplicationAdapter extends RecyclerView.Adapter<ApplicationAdapter.
         LogoStyler.apply(h.logo, item.initials, item.logoColor);
         h.title.setText(item.title);
         h.provider.setText(item.provider);
-        h.docs.setText(context.getString(R.string.docs_ready, item.docsReady, item.docsTotal));
+        // Documents are ticked only after Start, so a Saved card has no progress to show yet.
+        boolean saved = item.tab == ApplicationItem.TAB_SAVED;
+        h.docs.setText(saved ? context.getString(R.string.docs_needed, item.docsTotal)
+                : context.getString(R.string.docs_ready, item.docsReady, item.docsTotal));
+        h.percent.setVisibility(saved ? View.GONE : View.VISIBLE);
+        h.progress.setVisibility(saved ? View.GONE : View.VISIBLE);
         h.percent.setText(context.getString(R.string.percent_value, item.percent()));
         h.progress.setProgressCompat(item.percent(), false);
         h.date.setText(item.dateLine);

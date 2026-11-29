@@ -40,6 +40,7 @@ public class DocumentDetailsActivity extends AppCompatActivity {
         List<DocumentItem> documents = SampleData.getDocuments();
         int index = getIntent().getIntExtra(EXTRA_INDEX, 1);
         if (index < 0 || index >= documents.size()) index = 1;
+        final int documentIndex = index;
         DocumentItem document = documents.get(index);
         boolean needsRevision = document.action == DocumentItem.ACTION_RESUBMIT;
 
@@ -64,6 +65,7 @@ public class DocumentDetailsActivity extends AppCompatActivity {
         });
         submit.setOnClickListener(v -> {
             submit.setEnabled(false);
+            SampleData.markDocumentSubmitted(documentIndex);
             Ui.snackThenFinish(this, getString(R.string.snack_resubmitted));
         });
         findViewById(R.id.btn_cancel).setOnClickListener(v -> finish());

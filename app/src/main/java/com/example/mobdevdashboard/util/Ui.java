@@ -17,6 +17,8 @@ import androidx.core.view.WindowInsetsCompat;
 import com.example.mobdevdashboard.OpportunityDetailsActivity;
 import com.example.mobdevdashboard.R;
 import com.example.mobdevdashboard.SignInActivity;
+import com.example.mobdevdashboard.data.SampleData;
+import com.example.mobdevdashboard.model.ApplicationItem;
 import com.google.android.material.snackbar.Snackbar;
 
 /** Small helpers shared by every screen. */
@@ -57,12 +59,29 @@ public final class Ui {
 
     /** Shows a Snackbar above the bottom navigation or action bar when the screen has one. */
     public static void snack(Activity activity, CharSequence message) {
+        make(activity, message, Snackbar.LENGTH_SHORT).show();
+    }
+
+    /** Confirms a bookmark. A save gets a View action that opens the tab now holding it. */
+    public static void snackSaved(Activity activity, String opportunityId, boolean saved) {
+        if (!saved) {
+            snack(activity, activity.getString(R.string.snack_removed));
+            return;
+        }
+        // A started application lives in In Progress or Submitted, not Saved.
+        int tab = Math.max(ApplicationItem.TAB_SAVED, SampleData.stageOf(opportunityId));
+        make(activity, activity.getString(R.string.snack_saved), Snackbar.LENGTH_LONG)
+                .setAction(R.string.action_view, v -> BottomNavHelper.openApplications(activity, tab))
+                .show();
+    }
+
+    private static Snackbar make(Activity activity, CharSequence message, int duration) {
         View root = activity.findViewById(android.R.id.content);
-        Snackbar snackbar = Snackbar.make(root, message, Snackbar.LENGTH_SHORT);
+        Snackbar snackbar = Snackbar.make(root, message, duration);
         View anchor = activity.findViewById(R.id.bottom_nav);
         if (anchor == null) anchor = activity.findViewById(R.id.action_bar_bottom);
         if (anchor != null) snackbar.setAnchorView(anchor);
-        snackbar.show();
+        return snackbar;
     }
 
     /** Shows a Snackbar, then closes the screen once the user has had time to read it. */
@@ -74,14 +93,36 @@ public final class Ui {
         }, 1100);
     }
 
+    /**
+     * The survey answers for display. Short (Settings): "2 selected", "None", "Not answered".
+     * Long (Profile): the group names joined with " · ", or a full sentence when there are none.
+     */
+    public static String backgroundSummary(Context context, boolean longForm) {
+        if (!SampleData.surveyAnswered) {
+            return context.getString(longForm ? R.string.bg_take_survey : R.string.bg_not_answered);
+        }
+        String[] titles = context.getResources().getStringArray(R.array.bg_titles);
+        StringBuilder names = new StringBuilder();
+        int count = 0;
+        for (int i = 0; i < SampleData.BG_COUNT; i++) {
+            if (!SampleData.background[i]) continue;
+            if (count++ > 0) names.append(" · ");
+            names.append(titles[i]);
+        }
+        if (count == 0) return context.getString(longForm ? R.string.bg_none_long : R.string.bg_none);
+        return longForm ? names.toString()
+                : context.getResources().getQuantityString(R.plurals.bg_selected_count, count, count);
+    }
+
     public static void openDetails(Context context, String opportunityId) {
         Intent intent = new Intent(context, OpportunityDetailsActivity.class);
         intent.putExtra(OpportunityDetailsActivity.EXTRA_ID, opportunityId);
         context.startActivity(intent);
     }
 
-    /** Returns to Sign In and clears the whole back stack. */
+    /** Returns to Sign In, clears the whole back stack and resets the demo data. */
     public static void signOut(Activity activity) {
+        SampleData.reset();
         Intent intent = new Intent(activity, SignInActivity.class);
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         activity.startActivity(intent);

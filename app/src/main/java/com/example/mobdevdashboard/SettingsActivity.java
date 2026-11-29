@@ -20,6 +20,8 @@ import com.google.android.material.materialswitch.MaterialSwitch;
 /** Grouped settings list. Rows are inflated from item_settings_row.xml. */
 public class SettingsActivity extends AppCompatActivity {
 
+    private View backgroundRow;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -29,6 +31,8 @@ public class SettingsActivity extends AppCompatActivity {
         LinearLayout account = findViewById(R.id.group_account);
         addRow(account, R.drawable.ic_user_round, R.string.row_personal_info, 0,
                 v -> open(EditPersonalInfoActivity.class));
+        backgroundRow = addRow(account, R.drawable.ic_circle_check, R.string.row_background, 0,
+                v -> open(SurveyActivity.class));
 
         LinearLayout security = findViewById(R.id.group_security);
         addRow(security, R.drawable.ic_lock_keyhole, R.string.row_change_password, 0,
@@ -54,6 +58,15 @@ public class SettingsActivity extends AppCompatActivity {
         int danger = ContextCompat.getColor(this, R.color.danger_text);
         ((TextView) delete.findViewById(R.id.tv_label)).setTextColor(danger);
         ImageViewCompat.setImageTintList(delete.findViewById(R.id.iv_icon), ColorStateList.valueOf(danger));
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // The survey may have just been answered from this row.
+        TextView value = backgroundRow.findViewById(R.id.tv_value);
+        value.setText(Ui.backgroundSummary(this, false));
+        value.setVisibility(View.VISIBLE);
     }
 
     private void open(Class<?> screen) {

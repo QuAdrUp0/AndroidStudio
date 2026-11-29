@@ -47,6 +47,6 @@ public class AllOpportunitiesActivity extends AppCompatActivity implements Oppor
 
     @Override
     public void onBookmarkToggled(Opportunity opportunity, boolean saved) {
-        Ui.snack(this, getString(saved ? R.string.snack_saved : R.string.snack_removed));
+        Ui.snackSaved(this, opportunity.id, saved);
     }
 }

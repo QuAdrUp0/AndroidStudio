@@ -1,7 +1,9 @@
 package com.example.mobdevdashboard;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.activity.OnBackPressedCallback;
@@ -21,6 +23,9 @@ import java.util.List;
 /** My Applications: Saved, In Progress, Submitted and Awarded tabs plus an empty state. */
 public class ApplicationsActivity extends AppCompatActivity {
 
+    /** Optional tab to show, one of the ApplicationItem.TAB_* values. */
+    public static final String EXTRA_TAB = "tab";
+
     private static final int[] EMPTY_TITLES = {
             R.string.empty_saved_title, R.string.empty_in_progress_title,
             R.string.empty_submitted_title, R.string.empty_awarded_title
@@ -33,9 +38,13 @@ public class ApplicationsActivity extends AppCompatActivity {
             R.string.subtitle_saved_empty, R.string.subtitle_in_progress_empty,
             R.string.subtitle_submitted_empty, R.string.subtitle_awarded_empty
     };
+    private static final int[] EMPTY_ICONS = {
+            R.drawable.ic_bookmark, R.drawable.ic_file_text, R.drawable.ic_upload, R.drawable.ic_award
+    };
 
     private TabLayout tabs;
     private TextView subtitle, emptyTitle, emptyMessage;
+    private ImageView emptyIcon;
     private View emptyState;
     private RecyclerView list;
     private ApplicationAdapter adapter;
@@ -51,6 +60,7 @@ public class ApplicationsActivity extends AppCompatActivity {
         emptyState = findViewById(R.id.empty_state);
         emptyTitle = findViewById(R.id.tv_empty_title);
         emptyMessage = findViewById(R.id.tv_empty_message);
+        emptyIcon = findViewById(R.id.iv_empty_icon);
         list = findViewById(R.id.rv_applications);
 
         adapter = new ApplicationAdapter(item -> Ui.openDetails(this, item.opportunityId));
@@ -81,6 +91,18 @@ public class ApplicationsActivity extends AppCompatActivity {
                 BottomNavHelper.goHome(ApplicationsActivity.this);
             }
         });
+        selectTab(getIntent());
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        selectTab(intent);
+    }
+
+    private void selectTab(Intent intent) {
+        int tab = intent.getIntExtra(EXTRA_TAB, -1);
+        if (tab >= 0) tabs.selectTab(tabs.getTabAt(tab));
     }
 
     @Override
@@ -98,6 +120,7 @@ public class ApplicationsActivity extends AppCompatActivity {
         list.setVisibility(empty ? View.GONE : View.VISIBLE);
         emptyState.setVisibility(empty ? View.VISIBLE : View.GONE);
         if (empty) {
+            emptyIcon.setImageResource(EMPTY_ICONS[tab]);
             emptyTitle.setText(EMPTY_TITLES[tab]);
             emptyMessage.setText(EMPTY_MESSAGES[tab]);
             subtitle.setText(EMPTY_SUBTITLES[tab]);

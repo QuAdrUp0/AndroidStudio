@@ -62,9 +62,17 @@ public final class BottomNavHelper {
 
     /** Switches tabs without stacking copies. Tapping the tab you are on does nothing. */
     public static void navigate(Activity activity, int index) {
-        Class<?> target = TARGETS[index];
-        if (activity.getClass() == target) return;
-        Intent intent = new Intent(activity, target);
+        if (activity.getClass() == TARGETS[index]) return;
+        start(activity, new Intent(activity, TARGETS[index]));
+    }
+
+    /** Opens My Applications on the given tab, like a bottom-nav tap. */
+    public static void openApplications(Activity activity, int tab) {
+        start(activity, new Intent(activity, ApplicationsActivity.class)
+                .putExtra(ApplicationsActivity.EXTRA_TAB, tab));
+    }
+
+    private static void start(Activity activity, Intent intent) {
         intent.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT);
         activity.startActivity(intent);
         activity.overridePendingTransition(0, 0);

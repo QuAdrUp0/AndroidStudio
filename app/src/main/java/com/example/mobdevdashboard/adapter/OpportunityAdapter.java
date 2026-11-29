@@ -1,9 +1,12 @@
 package com.example.mobdevdashboard.adapter;
 
-import android.content.Context;
+import android.os.Build;
+import android.view.HapticFeedbackConstants;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.animation.Interpolator;
+import android.view.animation.PathInterpolator;
 import android.widget.ImageButton;
 import android.widget.TextView;
 
@@ -28,6 +31,9 @@ public class OpportunityAdapter extends RecyclerView.Adapter<OpportunityAdapter.
         void onBookmarkToggled(Opportunity opportunity, boolean saved);
     }
 
+    /** Material 3 emphasized-decelerate easing. */
+    private static final Interpolator EMPHASIZED_DECELERATE = new PathInterpolator(0.05f, 0.7f, 0.1f, 1f);
+
     private final List<Opportunity> items = new ArrayList<>();
     private final Listener listener;
 
@@ -51,12 +57,17 @@ public class OpportunityAdapter extends RecyclerView.Adapter<OpportunityAdapter.
     @Override
     public void onBindViewHolder(@NonNull Holder h, int position) {
         Opportunity o = items.get(position);
-        Context context = h.itemView.getContext();
         LogoStyler.apply(h.logo, o.initials, o.logoColor);
         h.title.setText(o.title);
         h.provider.setText(o.provider);
         h.amount.setText(o.amount);
-        BadgeStyler.apply(h.match, context.getString(R.string.match_badge, o.match), BadgeStyler.MATCH);
+        BadgeStyler.applyMatch(h.match, o);
+        boolean exclusive = o.exclusivity != Opportunity.EXCL_NONE;
+        h.exclusive.setVisibility(exclusive ? View.VISIBLE : View.GONE);
+        if (exclusive) {
+            BadgeStyler.apply(h.exclusive, h.itemView.getContext().getString(R.string.badge_exclusive),
+                    BadgeStyler.TYPE);
+        }
         BadgeStyler.apply(h.deadline, o.deadlineLabel, o.deadlineVariant, true);
         bindBookmark(h.bookmark, SampleData.isSaved(o.id));
 
@@ -65,8 +76,18 @@ public class OpportunityAdapter extends RecyclerView.Adapter<OpportunityAdapter.
         h.bookmark.setOnClickListener(v -> {
             boolean saved = SampleData.toggleSaved(o.id);
             bindBookmark(h.bookmark, saved);
+            if (saved) pop(h.bookmark);
             listener.onBookmarkToggled(o, saved);
         });
+    }
+
+    /** A save lands with a small scale-up and a confirm tick; removing stays quiet. */
+    private static void pop(View v) {
+        v.setScaleX(0.8f);
+        v.setScaleY(0.8f);
+        v.animate().scaleX(1f).scaleY(1f).setDuration(200).setInterpolator(EMPHASIZED_DECELERATE).start();
+        v.performHapticFeedback(Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
+                ? HapticFeedbackConstants.CONFIRM : HapticFeedbackConstants.VIRTUAL_KEY);
     }
 
     private void bindBookmark(ImageButton button, boolean saved) {
@@ -81,7 +102,7 @@ public class OpportunityAdapter extends RecyclerView.Adapter<OpportunityAdapter.
     }
 
     static class Holder extends RecyclerView.ViewHolder {
-        final TextView logo, title, provider, amount, match, deadline;
+        final TextView logo, title, provider, amount, match, deadline, exclusive;
         final ImageButton bookmark;
         final View apply;
 
@@ -93,6 +114,7 @@ public class OpportunityAdapter extends RecyclerView.Adapter<OpportunityAdapter.
             amount = v.findViewById(R.id.tv_amount);
             match = v.findViewById(R.id.tv_match);
             deadline = v.findViewById(R.id.tv_deadline);
+            exclusive = v.findViewById(R.id.tv_exclusive);
             bookmark = v.findViewById(R.id.btn_bookmark);
             apply = v.findViewById(R.id.btn_apply);
         }

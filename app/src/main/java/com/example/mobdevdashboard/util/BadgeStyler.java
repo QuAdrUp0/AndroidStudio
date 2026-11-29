@@ -7,6 +7,7 @@ import androidx.core.content.ContextCompat;
 import androidx.core.widget.TextViewCompat;
 
 import com.example.mobdevdashboard.R;
+import com.example.mobdevdashboard.model.Opportunity;
 
 /** Applies the pill badge color variants from the design system. */
 public final class BadgeStyler {
@@ -53,6 +54,15 @@ public final class BadgeStyler {
                 return R.color.primary;
             default:
                 return R.color.text_secondary;
+        }
+    }
+
+    /** "94% match", or a gray "Not eligible" when the student's profile rules the program out. */
+    public static void applyMatch(TextView badge, Opportunity o) {
+        if (o.eligibility == Opportunity.NOT_ELIGIBLE) {
+            apply(badge, badge.getContext().getString(R.string.badge_not_eligible), NEUTRAL);
+        } else {
+            apply(badge, badge.getContext().getString(R.string.match_badge, o.match), MATCH);
         }
     }
 

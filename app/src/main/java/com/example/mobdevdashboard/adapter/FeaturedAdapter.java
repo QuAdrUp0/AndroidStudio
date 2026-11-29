@@ -43,8 +43,7 @@ public class FeaturedAdapter extends RecyclerView.Adapter<FeaturedAdapter.Holder
         h.title.setText(o.title);
         h.provider.setText(o.provider);
         h.amount.setText(o.amount);
-        BadgeStyler.apply(h.match,
-                h.itemView.getContext().getString(R.string.match_badge, o.match), BadgeStyler.MATCH);
+        BadgeStyler.applyMatch(h.match, o);
         h.itemView.setOnClickListener(v -> listener.onOpen(o));
     }
 

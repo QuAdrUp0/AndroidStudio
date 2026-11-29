@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A provider logo tile with a page-colored ring, so overlapping tiles stay separated.
+     Decorative (hidden from TalkBack), so the initials use dp: a logo mark keeps its size
+     at large font scales instead of spilling under the next tile. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="46dp"
+    android:layout_height="46dp"
+    android:background="@drawable/bg_round_md"
+    android:backgroundTint="@color/bg"
+    android:padding="3dp">
+
+    <TextView
+        android:id="@+id/logo"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_round_md"
+        android:gravity="center"
+        android:textAppearance="@style/Text.Initials"
+        android:textSize="14dp"
+        tools:ignore="SpUsage" />
+</FrameLayout>

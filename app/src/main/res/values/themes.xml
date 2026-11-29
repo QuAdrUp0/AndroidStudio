@@ -6,6 +6,8 @@
         <item name="colorOnPrimary">@color/white</item>
         <item name="colorPrimaryContainer">@color/primary_tint</item>
         <item name="colorOnPrimaryContainer">@color/primary</item>
+        <!-- Snackbar action text -->
+        <item name="colorPrimaryInverse">@color/primary_tint_strong</item>
         <item name="colorSecondary">@color/accent_strong</item>
         <item name="colorOnSecondary">@color/white</item>
         <item name="colorSecondaryContainer">@color/primary_tint</item>

@@ -30,7 +30,7 @@
     <com.google.android.material.tabs.TabLayout
         android:id="@+id/tabs"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/touch_target"
+        android:layout_height="48dp"
         android:layout_marginStart="@dimen/screen_padding"
         android:layout_marginEnd="@dimen/screen_padding"
         android:background="@android:color/transparent"
@@ -110,6 +110,7 @@
                 android:backgroundTint="@color/primary_tint">
 
                 <ImageView
+                    android:id="@+id/iv_empty_icon"
                     android:layout_width="40dp"
                     android:layout_height="40dp"
                     android:layout_gravity="center"

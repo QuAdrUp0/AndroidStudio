@@ -11,20 +11,34 @@ import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import androidx.core.widget.ImageViewCompat;
+import androidx.core.widget.NestedScrollView;
 
 import com.example.mobdevdashboard.data.SampleData;
+import com.example.mobdevdashboard.model.ApplicationItem;
 import com.example.mobdevdashboard.model.Opportunity;
 import com.example.mobdevdashboard.util.LogoStyler;
 import com.example.mobdevdashboard.util.Ui;
+import com.google.android.material.button.MaterialButton;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
-/** Details for one opportunity. The bookmarked state is the same screen with the saved badge shown. */
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Details for one opportunity. The bottom button follows the application's stage:
+ * Start, then Submit once every checklist document is ticked Ready, then a disabled Submitted state.
+ */
 public class OpportunityDetailsActivity extends AppCompatActivity {
 
     public static final String EXTRA_ID = "opportunity_id";
 
     private Opportunity opportunity;
     private ImageButton bookmarkTop, bookmarkBottom;
-    private View savedBadge;
+    private TextView stageBadge, checklistHint;
+    private MaterialButton actionButton;
+    private NestedScrollView scroll;
+    private LinearLayout documents;
+    private final List<View> checklistRows = new ArrayList<>();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -40,30 +54,68 @@ public class OpportunityDetailsActivity extends AppCompatActivity {
 
         bookmarkTop = findViewById(R.id.btn_bookmark_top);
         bookmarkBottom = findViewById(R.id.btn_bookmark_bottom);
-        savedBadge = findViewById(R.id.tv_saved_badge);
+        stageBadge = findViewById(R.id.tv_saved_badge);
+        checklistHint = findViewById(R.id.tv_checklist_hint);
+        actionButton = findViewById(R.id.btn_start);
+        scroll = findViewById(R.id.scroll);
+        documents = findViewById(R.id.ll_documents);
 
         bindContent();
 
         View.OnClickListener toggle = v -> {
             boolean saved = SampleData.toggleSaved(opportunity.id);
-            bindSaved();
-            Ui.snack(this, getString(saved ? R.string.snack_saved : R.string.snack_removed));
+            bindState();
+            Ui.snackSaved(this, opportunity.id, saved);
         };
         bookmarkTop.setOnClickListener(toggle);
         bookmarkBottom.setOnClickListener(toggle);
 
-        findViewById(R.id.btn_start).setOnClickListener(v -> {
-            int result = SampleData.startApplication(opportunity.id);
-            bindSaved();
-            Ui.snack(this, getString(result == SampleData.START_OK
-                    ? R.string.snack_started : R.string.snack_already_started));
+        actionButton.setOnClickListener(v -> {
+            if (SampleData.stageOf(opportunity.id) == -1) {
+                List<Opportunity> conflicts = SampleData.conflictsFor(opportunity.id);
+                if (conflicts.isEmpty()) {
+                    start();
+                } else {
+                    // Applying to both is allowed; only holding both awards isn't.
+                    new MaterialAlertDialogBuilder(this)
+                            .setTitle(R.string.conflict_dialog_title)
+                            .setMessage(getString(R.string.conflict_dialog_body, titles(conflicts)))
+                            .setNegativeButton(R.string.action_cancel, null)
+                            .setPositiveButton(R.string.action_start_anyway, (d, w) -> start())
+                            .show();
+                }
+                return;
+            } else if (SampleData.submitApplication(opportunity.id)) {
+                Ui.snack(this, getString(R.string.snack_submitted));
+            } else {
+                int needed = opportunity.documentNames.length - opportunity.documentsReadyCount();
+                Ui.snack(this, getResources().getQuantityString(
+                        R.plurals.snack_docs_needed, needed, needed));
+                scroll.smoothScrollTo(0, documents.getTop() - Ui.dp(this, 16));
+            }
+            bindState();
         });
+    }
+
+    private void start() {
+        SampleData.startApplication(opportunity.id);
+        Ui.snack(this, getString(R.string.snack_started));
+        bindState();
+    }
+
+    private static String titles(List<Opportunity> list) {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < list.size(); i++) {
+            if (i > 0) sb.append(i == list.size() - 1 ? " and " : ", ");
+            sb.append(list.get(i).title);
+        }
+        return sb.toString();
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        if (opportunity != null) bindSaved();
+        if (opportunity != null) bindState();
     }
 
     private void bindContent() {
@@ -75,11 +127,16 @@ public class OpportunityDetailsActivity extends AppCompatActivity {
 
         setText(R.id.tv_metric_amount_label, o.metricLabel);
         setText(R.id.tv_metric_amount, o.metricValue);
-        setText(R.id.tv_metric_deadline_label, getString(R.string.metric_deadline, o.dueYear()));
+        // An expected window ("Feb 2027") has no day, so dueYear() is empty.
+        setText(R.id.tv_metric_deadline_label, o.dueYear().isEmpty()
+                ? getString(R.string.metric_next_deadline)
+                : getString(R.string.metric_deadline, o.dueYear()));
         setText(R.id.tv_metric_deadline, o.dueDay());
         setText(R.id.tv_metric_match, getString(R.string.percent_value, o.match));
 
+        bindEligibility(o);
         setText(R.id.tv_about, o.about);
+        findViewById(R.id.block_essay).setVisibility(o.essayPrompt == null ? View.GONE : View.VISIBLE);
         setText(R.id.tv_essay, o.essayPrompt);
 
         LinearLayout requirements = findViewById(R.id.ll_requirements);
@@ -88,9 +145,16 @@ public class OpportunityDetailsActivity extends AppCompatActivity {
         LinearLayout benefits = findViewById(R.id.ll_benefits);
         for (String text : o.benefits) addBullet(benefits, text);
 
-        LinearLayout documents = findViewById(R.id.ll_documents);
         for (int i = 0; i < o.documentNames.length; i++) {
-            addChecklistRow(documents, o.documentNames[i], o.documentReady[i]);
+            View row = getLayoutInflater().inflate(R.layout.item_checklist_row, documents, false);
+            ((TextView) row.findViewById(R.id.tv_text)).setText(o.documentNames[i]);
+            final int index = i;
+            row.setOnClickListener(v -> {
+                SampleData.setDocumentReady(o.id, index, !o.documentReady[index]);
+                styleChecklistRow(row, o.documentReady[index]);
+            });
+            checklistRows.add(row);
+            documents.addView(row);
         }
 
         LinearLayout steps = findViewById(R.id.ll_steps);
@@ -102,38 +166,132 @@ public class OpportunityDetailsActivity extends AppCompatActivity {
         }
     }
 
+    /** Teal when eligible, amber when it depends on details not in the profile, gray when ruled out. */
+    private void bindEligibility(Opportunity o) {
+        int tint, color, icon, title;
+        if (o.eligibility == Opportunity.ELIGIBLE) {
+            tint = R.color.accent_tint;
+            color = R.color.accent_strong;
+            icon = R.drawable.ic_circle_check;
+            title = R.string.eligible_title;
+        } else if (o.eligibility == Opportunity.CHECK) {
+            tint = R.color.warning_tint;
+            color = R.color.warning_text;
+            icon = R.drawable.ic_circle_alert;
+            title = R.string.eligible_check_title;
+        } else {
+            tint = R.color.disabled_bg;
+            color = R.color.text_secondary;
+            icon = R.drawable.ic_circle_minus;
+            title = R.string.not_eligible_title;
+        }
+        findViewById(R.id.ll_eligibility).setBackgroundTintList(
+                ColorStateList.valueOf(ContextCompat.getColor(this, tint)));
+        ImageView iconView = findViewById(R.id.iv_eligibility);
+        iconView.setImageResource(icon);
+        ImageViewCompat.setImageTintList(iconView,
+                ColorStateList.valueOf(ContextCompat.getColor(this, color)));
+        TextView titleView = findViewById(R.id.tv_eligibility_title);
+        titleView.setText(title);
+        titleView.setTextColor(ContextCompat.getColor(this, color));
+        setText(R.id.tv_eligibility_body, o.eligibilityNote);
+    }
+
+    /**
+     * Navy rule block for programs with a stacking rule; red when a started application
+     * conflicts (which can also happen for a rule-free program, e.g. SM vs Metrobank).
+     */
+    private void bindExclusivity() {
+        Opportunity o = opportunity;
+        List<Opportunity> conflicts = SampleData.conflictsFor(o.id);
+        View block = findViewById(R.id.ll_exclusive);
+        if (o.exclusivity == Opportunity.EXCL_NONE && conflicts.isEmpty()) {
+            block.setVisibility(View.GONE);
+            return;
+        }
+        block.setVisibility(View.VISIBLE);
+        boolean conflict = !conflicts.isEmpty();
+        int tint = conflict ? R.color.danger_tint : R.color.primary_tint;
+        int color = conflict ? R.color.danger_text : R.color.primary;
+        block.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(this, tint)));
+        ImageViewCompat.setImageTintList(findViewById(R.id.iv_exclusive),
+                ColorStateList.valueOf(ContextCompat.getColor(this, color)));
+        TextView title = findViewById(R.id.tv_exclusive_title);
+        title.setText(conflict ? R.string.conflict_title : R.string.exclusive_title);
+        title.setTextColor(ContextCompat.getColor(this, color));
+
+        String rule = ruleNote(o.exclusivity);
+        String body = conflict ? getString(R.string.conflict_also_applying, titles(conflicts)) : rule;
+        if (conflict && rule != null) body = rule + " " + body;
+        setText(R.id.tv_exclusive_body, body);
+    }
+
+    private String ruleNote(int exclusivity) {
+        switch (exclusivity) {
+            case Opportunity.EXCL_GOV:
+                return getString(R.string.exclusive_gov);
+            case Opportunity.EXCL_ANY:
+                return getString(R.string.exclusive_any);
+            case Opportunity.EXCL_FULL:
+                return getString(R.string.exclusive_full);
+            default:
+                return null;
+        }
+    }
+
     private void addBullet(LinearLayout parent, String text) {
         View row = getLayoutInflater().inflate(R.layout.item_bullet, parent, false);
         ((TextView) row.findViewById(R.id.tv_text)).setText(text);
         parent.addView(row);
     }
 
-    private void addChecklistRow(LinearLayout parent, String name, boolean ready) {
-        View row = getLayoutInflater().inflate(R.layout.item_checklist_row, parent, false);
+    private void styleChecklistRow(View row, boolean ready) {
         ImageView icon = row.findViewById(R.id.iv_icon);
         icon.setImageResource(ready ? R.drawable.ic_circle_check : R.drawable.ic_circle);
         ImageViewCompat.setImageTintList(icon, ColorStateList.valueOf(ContextCompat.getColor(this,
                 ready ? R.color.accent_strong : R.color.text_muted)));
-        ((TextView) row.findViewById(R.id.tv_text)).setText(name);
         TextView status = row.findViewById(R.id.tv_status);
         status.setText(ready ? R.string.status_ready : R.string.status_needed);
         status.setTextColor(ContextCompat.getColor(this,
                 ready ? R.color.accent_strong : R.color.warning_text));
-        parent.addView(row);
     }
 
-    private void bindSaved() {
-        boolean saved = SampleData.isSaved(opportunity.id);
-        int icon = saved ? R.drawable.ic_bookmark_filled : R.drawable.ic_bookmark;
+    /** Bookmark, stage badge, bottom button and checklist, all from the shared sample data. */
+    private void bindState() {
+        int stage = SampleData.stageOf(opportunity.id);
+        boolean tracked = SampleData.isSaved(opportunity.id);
+
+        int icon = tracked ? R.drawable.ic_bookmark_filled : R.drawable.ic_bookmark;
         ColorStateList tint = ColorStateList.valueOf(ContextCompat.getColor(this,
-                saved ? R.color.primary : R.color.text_primary));
-        String description = getString(saved ? R.string.cd_bookmark_remove : R.string.cd_bookmark);
+                tracked ? R.color.primary : R.color.text_primary));
+        String description = getString(tracked ? R.string.cd_bookmark_remove : R.string.cd_bookmark);
         for (ImageButton button : new ImageButton[]{bookmarkTop, bookmarkBottom}) {
             button.setImageResource(icon);
             ImageViewCompat.setImageTintList(button, tint);
             button.setContentDescription(description);
         }
-        savedBadge.setVisibility(saved ? View.VISIBLE : View.GONE);
+
+        stageBadge.setVisibility(tracked ? View.VISIBLE : View.GONE);
+        boolean inProgress = stage == ApplicationItem.TAB_IN_PROGRESS;
+        boolean submitted = stage == ApplicationItem.TAB_SUBMITTED;
+        stageBadge.setText(inProgress ? R.string.tab_in_progress
+                : submitted ? R.string.tab_submitted : R.string.tab_saved);
+
+        actionButton.setText(inProgress ? R.string.action_submit_application
+                : submitted ? R.string.action_application_submitted
+                : R.string.action_start_application);
+        actionButton.setEnabled(!submitted);
+
+        bindExclusivity();
+
+        // Documents can be ticked only while the application is In Progress.
+        checklistHint.setVisibility(inProgress ? View.VISIBLE : View.GONE);
+        for (int i = 0; i < checklistRows.size(); i++) {
+            View row = checklistRows.get(i);
+            row.setClickable(inProgress);
+            row.setFocusable(inProgress);
+            styleChecklistRow(row, opportunity.documentReady[i]);
+        }
     }
 
     private void setText(int id, CharSequence text) {
