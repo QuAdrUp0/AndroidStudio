@@ -54,7 +54,8 @@
     <string name="error_auth_generic">Couldn\'t sign in. Please try again.</string>
     <string name="error_current_wrong">Your current password is incorrect.</string>
     <string name="error_password_failed">The password could not be changed. Please try again.</string>
-    <string name="error_delete_relogin">For your security, log in again, then delete your account.</string>
+    <string name="label_delete_password">Enter your password to confirm</string>
+    <string name="error_password_wrong">Your password is incorrect.</string>
     <string name="error_delete_failed">The account could not be deleted. Check your connection and try again.</string>
     <string name="error_load_failed">Couldn\'t load your saved progress. Check your connection and log in again.</string>
     <string name="error_password_required">Enter your password.</string>

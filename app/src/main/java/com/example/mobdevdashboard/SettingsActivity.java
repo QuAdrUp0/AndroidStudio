@@ -6,10 +6,10 @@ import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.WindowManager;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
@@ -18,6 +18,12 @@ import androidx.core.widget.ImageViewCompat;
 import com.example.mobdevdashboard.data.UserStore;
 import com.example.mobdevdashboard.util.Ui;
 import com.google.android.material.materialswitch.MaterialSwitch;
+import com.google.android.material.textfield.TextInputEditText;
+import com.google.android.material.textfield.TextInputLayout;
+import com.google.firebase.FirebaseNetworkException;
+import com.google.firebase.auth.EmailAuthProvider;
+import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException;
+import com.google.firebase.auth.FirebaseUser;
 
 /** Grouped settings list. Rows are inflated from item_settings_row.xml. */
 public class SettingsActivity extends AppCompatActivity {
@@ -119,24 +125,38 @@ public class SettingsActivity extends AppCompatActivity {
         if (dialog.getWindow() != null) {
             dialog.getWindow().setLayout(ViewGroup.LayoutParams.MATCH_PARENT,
                     ViewGroup.LayoutParams.MATCH_PARENT);
+            // Keep the password field and Delete button above the keyboard.
+            dialog.getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
         }
         dialog.findViewById(R.id.dialog_scrim).setOnClickListener(v -> dialog.dismiss());
         dialog.findViewById(R.id.btn_cancel).setOnClickListener(v -> dialog.dismiss());
+        TextInputLayout tilPassword = dialog.findViewById(R.id.til_delete_password);
+        TextInputEditText etPassword = dialog.findViewById(R.id.et_delete_password);
         dialog.findViewById(R.id.btn_delete).setOnClickListener(v -> {
+            String password = etPassword.getText() == null ? "" : etPassword.getText().toString();
+            tilPassword.setError(password.isEmpty() ? getString(R.string.error_password_required) : null);
+            FirebaseUser user = UserStore.currentUser();
+            if (password.isEmpty() || user == null || user.getEmail() == null) return;
             v.setEnabled(false);
-            // Deletes users/{uid} in Firestore, then the Firebase account itself.
-            UserStore.deleteAccount(error -> {
-                dialog.dismiss();
-                if (error == null) {
-                    Ui.signOut(this);
-                } else if (error.contains("recent")) {
-                    // Firebase only deletes an account after a recent login.
-                    Toast.makeText(this, R.string.error_delete_relogin, Toast.LENGTH_LONG).show();
-                    Ui.signOut(this);
-                } else {
-                    Ui.snack(this, getString(R.string.error_delete_failed));
-                }
-            });
+            // Firebase only deletes an account after a recent login: re-check the password first,
+            // the same way Change Password does. Then delete users/{uid} and the account.
+            user.reauthenticate(EmailAuthProvider.getCredential(user.getEmail(), password))
+                    .addOnSuccessListener(ok -> UserStore.deleteAccount(error -> {
+                        if (error == null) {
+                            dialog.dismiss();
+                            Ui.signOut(this);
+                        } else {
+                            v.setEnabled(true);
+                            tilPassword.setError(getString(R.string.error_delete_failed));
+                        }
+                    }))
+                    .addOnFailureListener(e -> {
+                        v.setEnabled(true);
+                        tilPassword.setError(getString(e instanceof FirebaseAuthInvalidCredentialsException
+                                ? R.string.error_password_wrong
+                                : e instanceof FirebaseNetworkException
+                                        ? R.string.error_network : R.string.error_delete_failed));
+                    });
         });
         dialog.show();
     }

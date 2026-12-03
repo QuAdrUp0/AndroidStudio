@@ -59,6 +59,32 @@
             android:textAppearance="@style/Text.BodySmall"
             android:textColor="@color/danger_text" />
 
+        <!-- Firebase only deletes an account after a recent login, so confirm the password here. -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:labelFor="@+id/et_delete_password"
+            android:text="@string/label_delete_password"
+            android:textAppearance="@style/Text.InputLabel" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/til_delete_password"
+            style="@style/Widget.StudyFund.TextInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            app:endIconDrawable="@drawable/ic_eye"
+            app:endIconMode="password_toggle">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/et_delete_password"
+                style="@style/Widget.StudyFund.EditText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textPassword" />
+        </com.google.android.material.textfield.TextInputLayout>
+
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_delete"
             style="@style/Widget.StudyFund.Button.Danger"
