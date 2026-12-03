@@ -22,7 +22,7 @@ public final class OptionCards {
     private OptionCards() {
     }
 
-    /** iconRes may contain 0 for options without an icon. */
+    /** iconRes may contain 0 for options without an icon; selectedIndex may be -1 for none. */
     public static void build(LinearLayout container, int[] iconRes, String[] titles,
                              String[] descriptions, int selectedIndex, OnSelected listener) {
         LayoutInflater inflater = LayoutInflater.from(container.getContext());
@@ -48,7 +48,8 @@ public final class OptionCards {
             container.addView(card);
         }
         select(cards, selectedIndex);
-        listener.onSelected(selectedIndex, titles[selectedIndex]);
+        // -1 means nothing is chosen yet (the course survey's first run).
+        if (selectedIndex >= 0) listener.onSelected(selectedIndex, titles[selectedIndex]);
     }
 
     private static void select(List<View> cards, int selected) {

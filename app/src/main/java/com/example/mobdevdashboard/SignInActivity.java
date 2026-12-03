@@ -197,18 +197,21 @@ public class SignInActivity extends AppCompatActivity {
         });
     }
 
-    /** Opens the survey for a fresh account, otherwise the dashboard. */
+    /** Opens whichever survey is still unanswered, otherwise the dashboard. */
     private void enter(boolean greet) {
         if (greet) {
             // Lab 5 Toast. Toast, not Snackbar: it outlives this screen's finish().
             Toast.makeText(this, getString(R.string.toast_logged_in, SampleData.userName),
                     Toast.LENGTH_SHORT).show();
         }
-        if (SampleData.surveyAnswered) {
-            startActivity(new Intent(this, MainActivity.class));
-        } else {
+        if (!SampleData.surveyAnswered) {
             startActivity(new Intent(this, SurveyActivity.class)
                     .putExtra(SurveyActivity.EXTRA_FIRST_RUN, true));
+        } else if (!SampleData.courseKnown()) {
+            startActivity(new Intent(this, CourseActivity.class)
+                    .putExtra(CourseActivity.EXTRA_FIRST_RUN, true));
+        } else {
+            startActivity(new Intent(this, MainActivity.class));
         }
         finish();
     }

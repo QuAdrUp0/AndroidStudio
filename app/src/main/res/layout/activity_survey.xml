@@ -29,6 +29,7 @@
                 android:textAppearance="@style/Text.H1" />
 
             <TextView
+                android:id="@+id/tv_survey_body"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
@@ -37,6 +38,7 @@
                 android:textAppearance="@style/Text.Body" />
 
             <TextView
+                android:id="@+id/tv_survey_hint"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"

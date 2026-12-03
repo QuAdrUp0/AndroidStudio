@@ -36,6 +36,8 @@ public class ProfileActivity extends AppCompatActivity {
                 startActivity(new Intent(this, SettingsActivity.class)));
         findViewById(R.id.row_background).setOnClickListener(v ->
                 startActivity(new Intent(this, SurveyActivity.class)));
+        findViewById(R.id.row_course).setOnClickListener(v ->
+                startActivity(new Intent(this, CourseActivity.class)));
 
         // System back returns to the dashboard.
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
@@ -52,6 +54,7 @@ public class ProfileActivity extends AppCompatActivity {
         // Rebuilt every time: an upload on Document Details changes a row's status.
         bindDocuments();
         ((TextView) findViewById(R.id.tv_background)).setText(Ui.backgroundSummary(this, true));
+        ((TextView) findViewById(R.id.tv_course)).setText(Ui.courseSummary(this, true));
         ((TextView) findViewById(R.id.tv_user_name)).setText(Ui.userName(this));
     }
 

@@ -28,7 +28,7 @@ import com.google.firebase.auth.FirebaseUser;
 /** Grouped settings list. Rows are inflated from item_settings_row.xml. */
 public class SettingsActivity extends AppCompatActivity {
 
-    private View backgroundRow, appearanceRow;
+    private View backgroundRow, courseRow, appearanceRow;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -41,6 +41,8 @@ public class SettingsActivity extends AppCompatActivity {
                 v -> open(EditPersonalInfoActivity.class));
         backgroundRow = addRow(account, R.drawable.ic_circle_check, R.string.row_background, 0,
                 v -> open(SurveyActivity.class));
+        courseRow = addRow(account, R.drawable.ic_file_text, R.string.row_course, 0,
+                v -> open(CourseActivity.class));
 
         LinearLayout security = findViewById(R.id.group_security);
         addRow(security, R.drawable.ic_lock_keyhole, R.string.row_change_password, 0,
@@ -76,6 +78,9 @@ public class SettingsActivity extends AppCompatActivity {
         TextView value = backgroundRow.findViewById(R.id.tv_value);
         value.setText(Ui.backgroundSummary(this, false));
         value.setVisibility(View.VISIBLE);
+        TextView courseValue = courseRow.findViewById(R.id.tv_value);
+        courseValue.setText(Ui.courseSummary(this, false));
+        courseValue.setVisibility(View.VISIBLE);
         // ...and the appearance may have just changed on the Appearance screen.
         ((TextView) appearanceRow.findViewById(R.id.tv_value)).setText(
                 AppearanceActivity.LABELS[AppearanceActivity.indexOf(StudyFundApp.getNightMode(this))]);

@@ -193,7 +193,9 @@ public class MainActivity extends AppCompatActivity implements OpportunityAdapte
         } else {
             int matches = SampleData.qualifyingCount();
             bannerTitle.setText(getResources().getQuantityString(R.plurals.banner_eligible, matches, matches));
-            bannerSubtitle.setText(R.string.banner_subtitle);
+            bannerSubtitle.setText(SampleData.courseKnown()
+                    ? getString(R.string.banner_subtitle, Ui.courseSummary(this, false))
+                    : getString(R.string.banner_subtitle_no_course));
         }
     }
 

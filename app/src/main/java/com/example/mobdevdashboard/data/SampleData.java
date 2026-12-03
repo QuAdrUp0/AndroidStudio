@@ -58,9 +58,28 @@ public final class SampleData {
     /** False until the survey is answered; skipping leaves it false. */
     public static boolean surveyAnswered = false;
 
+    /** Course groups, in course-survey order (values of {@link #course}). */
+    public static final int COURSE_UNKNOWN = -1;
+    public static final int COURSE_COMPUTING = 0;
+    public static final int COURSE_ENGINEERING = 1;
+    public static final int COURSE_SCIENCE = 2;
+    public static final int COURSE_HEALTH = 3;
+    public static final int COURSE_AGRICULTURE = 4;
+    public static final int COURSE_BUSINESS = 5;
+    public static final int COURSE_ARCHITECTURE = 6;
+    public static final int COURSE_EDUCATION = 7;
+    public static final int COURSE_COMMUNICATION = 8;
+    public static final int COURSE_HUMANITIES = 9;
+    public static final int COURSE_OTHER = 10;
+    public static final int COURSE_COUNT = 11;
+
+    /** The student's course group; COURSE_UNKNOWN until the course survey is answered. */
+    public static int course = COURSE_UNKNOWN;
+
     static {
         Programs.addAll(OPPORTUNITIES);
         buildDocuments();
+        applyCourse();
     }
 
     private SampleData() {
@@ -89,6 +108,8 @@ public final class SampleData {
         Arrays.fill(background, false);
         surveyAnswered = false;
         applyBackground();
+        course = COURSE_UNKNOWN;
+        applyCourse();
     }
 
     // ---------------------------------------------------------------- background survey
@@ -97,6 +118,18 @@ public final class SampleData {
         System.arraycopy(answers, 0, background, 0, BG_COUNT);
         surveyAnswered = true;
         applyBackground();
+        changed();
+    }
+
+    // ---------------------------------------------------------------- course survey
+
+    public static boolean courseKnown() {
+        return course >= 0 && course < COURSE_COUNT;
+    }
+
+    public static void setCourse(int group) {
+        course = group >= 0 && group < COURSE_COUNT ? group : COURSE_UNKNOWN;
+        applyCourse();
         changed();
     }
 
@@ -118,6 +151,7 @@ public final class SampleData {
         List<Boolean> bg = new ArrayList<>();
         for (boolean b : background) bg.add(b);
         map.put("background", bg);
+        map.put("course", (long) course);
         map.put("notificationsRead", notificationsRead);
 
         List<Map<String, Object>> apps = new ArrayList<>();
@@ -205,6 +239,8 @@ public final class SampleData {
                 }
                 setBackground(answers);
             }
+
+            if (map.get("course") instanceof Number) setCourse(((Number) map.get("course")).intValue());
         } finally {
             restoring = false;
         }
@@ -234,6 +270,57 @@ public final class SampleData {
                     "4Ps households get TES priority. Confirm your school is eligible.");
         } else {
             setVerdict(tes, Opportunity.CHECK, Programs.TES_MATCH, Programs.TES_NOTE);
+        }
+    }
+
+    /**
+     * Re-scores the programs that depend on the course. Every other program is decided by
+     * year level or graduate status, so the course doesn't change it.
+     */
+    private static void applyCourse() {
+        boolean stem = course == COURSE_COMPUTING || course == COURSE_ENGINEERING
+                || course == COURSE_SCIENCE;
+        boolean unknown = !courseKnown();
+
+        Opportunity gbf = find("gbf");
+        if (stem) {
+            setVerdict(gbf, Opportunity.ELIGIBLE, 92, "You are a current college student in a STEM"
+                    + " course. Confirm yours is on this year's course list.");
+        } else if (unknown) {
+            setVerdict(gbf, Opportunity.CHECK, 70, "Check: for selected STEM courses. Tell us your"
+                    + " course to confirm.");
+        } else if (course == COURSE_HEALTH || course == COURSE_AGRICULTURE) {
+            setVerdict(gbf, Opportunity.CHECK, 60, "Check: GBF funds selected STEM degrees. Confirm"
+                    + " your course is on this year's list.");
+        } else if (course == COURSE_EDUCATION) {
+            setVerdict(gbf, Opportunity.CHECK, 55, "Check: GBF's TeachSTEM track supports future"
+                    + " STEM teachers.");
+        } else {
+            setVerdict(gbf, Opportunity.NOT_ELIGIBLE, 15, "For selected STEM courses.");
+        }
+
+        Opportunity megaworld = find("megaworld");
+        if (course == COURSE_BUSINESS || course == COURSE_ARCHITECTURE) {
+            setVerdict(megaworld, Opportunity.CHECK, 60, "Check: you must live near a Megaworld"
+                    + " township, with family income of ₱400,000 or less, at a partner school.");
+        } else if (unknown) {
+            setVerdict(megaworld, Opportunity.CHECK, 40, "Check: for business, accountancy,"
+                    + " architecture and related courses.");
+        } else {
+            setVerdict(megaworld, Opportunity.NOT_ELIGIBLE, 28, "For business, accountancy,"
+                    + " architecture and related courses.");
+        }
+
+        Opportunity inquirer = find("inquirer");
+        if (course == COURSE_COMMUNICATION) {
+            setVerdict(inquirer, Opportunity.CHECK, 55, "Check: for high-achieving students with"
+                    + " financial need who are committed to a media career.");
+        } else if (unknown) {
+            setVerdict(inquirer, Opportunity.CHECK, 30, "Check: for students pursuing a career in"
+                    + " media.");
+        } else {
+            setVerdict(inquirer, Opportunity.NOT_ELIGIBLE, 20, "For students pursuing a career in"
+                    + " media.");
         }
     }
 

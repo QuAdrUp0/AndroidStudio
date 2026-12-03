@@ -115,6 +115,14 @@ public final class Ui {
                 : context.getResources().getQuantityString(R.plurals.bg_selected_count, count, count);
     }
 
+    /** The chosen course group, or "Not answered" (long form adds a call to action). */
+    public static String courseSummary(Context context, boolean longForm) {
+        if (!SampleData.courseKnown()) {
+            return context.getString(longForm ? R.string.course_not_answered : R.string.bg_not_answered);
+        }
+        return context.getResources().getStringArray(R.array.course_titles)[SampleData.course];
+    }
+
     /** The signed-in account's name, or the sample name when none is known. */
     public static String userName(Context context) {
         return SampleData.userName != null ? SampleData.userName : context.getString(R.string.user_name);

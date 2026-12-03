@@ -128,8 +128,11 @@ public class SurveyActivity extends AppCompatActivity {
         }
     }
 
+    /** First run continues to the course survey when the course isn't known yet. */
     private void goHome() {
-        startActivity(new Intent(this, MainActivity.class));
+        startActivity(SampleData.courseKnown()
+                ? new Intent(this, MainActivity.class)
+                : new Intent(this, CourseActivity.class).putExtra(CourseActivity.EXTRA_FIRST_RUN, true));
         finish();
     }
 

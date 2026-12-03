@@ -71,7 +71,8 @@
         <item quantity="one">You may qualify for %d opportunity</item>
         <item quantity="other">You may qualify for %d opportunities</item>
     </plurals>
-    <string name="banner_subtitle">Matched to your profile: BS Computer Science, 3rd year</string>
+    <string name="banner_subtitle">Matched to your profile: %1$s, 3rd year</string>
+    <string name="banner_subtitle_no_course">Add your course in Profile for better matches</string>
     <string name="banner_action">Review my matches</string>
     <string name="banner_resume_title">Pick up where you left off</string>
     <string name="banner_resume_docs">%1$s · %2$d of %3$d documents ready</string>
@@ -371,6 +372,41 @@
     <string name="bg_none_long">None of these groups</string>
     <string name="bg_not_answered">Not answered</string>
     <string name="bg_take_survey">Not answered · Take the survey</string>
+
+    <!-- Course survey -->
+    <string name="course_title">What are you studying?</string>
+    <string name="course_body">Some scholarships only fund certain courses. Your answer is saved privately to your account and only changes which programs we show you. This question is optional.</string>
+    <string name="course_hint">Pick the group closest to your course.</string>
+    <string name="row_course">Course</string>
+    <string name="profile_course_label">Course</string>
+    <string name="course_not_answered">Not answered · Tell us your course</string>
+    <string name="snack_course_saved">Course updated</string>
+    <string-array name="course_titles">
+        <item>Computer Science / IT</item>
+        <item>Engineering</item>
+        <item>Natural Sciences &amp; Math</item>
+        <item>Health Sciences</item>
+        <item>Agriculture &amp; Fisheries</item>
+        <item>Business &amp; Accountancy</item>
+        <item>Architecture &amp; Design</item>
+        <item>Education</item>
+        <item>Communication &amp; Media</item>
+        <item>Humanities &amp; Social Sciences</item>
+        <item>Other</item>
+    </string-array>
+    <string-array name="course_descriptions">
+        <item>BS Computer Science, BS Information Technology, BS Information Systems</item>
+        <item>Civil, Electrical, Mechanical, Computer, Chemical and other engineering</item>
+        <item>Biology, Chemistry, Physics, Mathematics, Statistics</item>
+        <item>Nursing, Medical Technology, Pharmacy, Physical Therapy</item>
+        <item>Agriculture, Fisheries, Forestry, Food Technology</item>
+        <item>Accountancy, Business Administration, Management, Economics</item>
+        <item>Architecture, Interior Design, Fine Arts</item>
+        <item>Elementary and Secondary Education</item>
+        <item>Communication, Journalism, Broadcasting</item>
+        <item>Psychology, Political Science, History, Literature</item>
+        <item>Any course not listed above</item>
+    </string-array>
     <plurals name="bg_selected_count">
         <item quantity="one">%d selected</item>
         <item quantity="other">%d selected</item>

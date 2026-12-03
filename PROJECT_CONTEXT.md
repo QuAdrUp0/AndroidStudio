@@ -10,8 +10,9 @@ Facts are current as of **Dec 3, 2026**.
   get each application in before its deadline.
 - **Core idea:** matching leads (a match % and an honest verdict per program), tracking supports it (save,
   apply, tick documents, mark submitted).
-- **Sample profile** every verdict is judged against: a 19-year-old, 3rd-year BS Computer Science student.
-  The name comes from the signed-in account; age, student ID and course are sample values.
+- **Profile:** a 19-year-old, 3rd-year college student. The course group comes from the course survey
+  (Computer Science / IT is the demo's sample); the name comes from the signed-in account; age and student ID
+  are sample values.
 - **Status:** class project covering Lab 4 (working UI), Lab 5 (Intents + Toast), Lab 6 (API integration) and
   a Firebase requirement. Package `com.example.mobdevdashboard`.
 
@@ -88,7 +89,7 @@ StudyFundApp applies the saved Light/Dark/System choice before any screen opens.
 
 ## 6. Decisions and why
 
-- **Honest verdicts:** Eligible / May qualify / Not eligible against the sample profile (1 / 8 / 14). The banner
+- **Honest verdicts:** Eligible / May qualify / Not eligible for a Computer Science student (1 / 8 / 14). The banner
   says "You may qualify for 9", never "eligible for 23".
 - **Expected windows:** real deadlines had passed, so cards show the next expected deadline month. About text
   keeps the real last deadline and "Last checked Nov 25, 2026". Details also shows an "Application period"
@@ -97,8 +98,12 @@ StudyFundApp applies the saved Light/Dark/System choice before any screen opens.
   real submission happens on the provider's site. It requires every checklist document marked Ready.
 - **Conflicts warn, don't block:** government programs (CHED, DOST, TES/TDP, OWWA) can't be held together;
   Landbank allows no other aid; Metrobank no other full scholarship. Applying to both is legal, holding both isn't.
-- **Survey:** optional, six groups. Only OFW Family (OWWA) and 4Ps (TES/TDP) change verdicts; the other groups'
-  programs are freshmen-only, so they are saved but change nothing.
+- **Background survey:** optional, six groups. Only OFW Family (OWWA) and 4Ps (TES/TDP) change verdicts; the
+  other groups' programs are freshmen-only, so they are saved but change nothing.
+- **Course survey:** shown after the background survey (and on login until answered); 11 course groups, single
+  choice, optional. It decides only GBF (STEM courses), Megaworld (business/architecture) and Inquirer (media).
+  Skipped = all three "May qualify" (banner 11); Computer Science = 9; Business = 9 with Megaworld instead of GBF.
+  Rules live in `SampleData.applyCourse()`; editable from Settings and Profile → Course.
 - **Awarded tab stays empty:** no real decisions exist; faking one breaks the honest-data rule.
 - **Firebase safety:** if loading the user's document fails, the user stays signed out, so empty state can
   never overwrite cloud data. Restoring (`fromMap`) never writes back. Delete Account restores the document

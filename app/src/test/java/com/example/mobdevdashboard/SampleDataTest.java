@@ -23,6 +23,8 @@ public class SampleDataTest {
     /** Every directory entry is complete enough for the details screen and the checklist. */
     @Test
     public void programsAreCompleteAndUnique() {
+        SampleData.reset();
+        SampleData.setCourse(SampleData.COURSE_COMPUTING); // the demo's sample student
         List<Opportunity> all = SampleData.getOpportunities();
         assertEquals(23, all.size());
         Set<String> ids = new HashSet<>();
@@ -69,6 +71,7 @@ public class SampleDataTest {
         SampleData.setBackground(answers);
         SampleData.markDocumentSubmitted(1);
         SampleData.markNotificationsRead();
+        SampleData.setCourse(SampleData.COURSE_BUSINESS);
         String submittedLine = SampleData.getApplications(ApplicationItem.TAB_SUBMITTED).get(0).dateLine;
 
         java.util.Map<String, Object> saved = SampleData.toMap();
@@ -89,8 +92,11 @@ public class SampleDataTest {
         assertEquals(Opportunity.ELIGIBLE, SampleData.find("owwa").eligibility);
         assertEquals("Pending Review", SampleData.getDocuments().get(1).statusLabel);
         assertTrue(SampleData.notificationsRead);
+        assertEquals(SampleData.COURSE_BUSINESS, SampleData.course);
+        assertEquals(Opportunity.CHECK, SampleData.find("megaworld").eligibility);
 
         SampleData.fromMap(null);
+        assertFalse(SampleData.courseKnown());
         assertNull(SampleData.userName);
         assertEquals(0, SampleData.getApplications(ApplicationItem.TAB_SAVED).size());
     }
@@ -117,10 +123,47 @@ public class SampleDataTest {
         assertTrue(SampleData.conflictsFor("dost").isEmpty());
     }
 
+    /** The course decides GBF, Megaworld and Inquirer; skipping it leaves all three as "May qualify". */
+    @Test
+    public void courseSurveyAdjustsVerdicts() {
+        SampleData.reset();
+        Opportunity gbf = SampleData.find("gbf");
+        Opportunity megaworld = SampleData.find("megaworld");
+        Opportunity inquirer = SampleData.find("inquirer");
+        assertFalse(SampleData.courseKnown());
+        assertEquals(Opportunity.CHECK, gbf.eligibility);
+        assertEquals(Opportunity.CHECK, megaworld.eligibility);
+        assertEquals(Opportunity.CHECK, inquirer.eligibility);
+        assertEquals("unknown course: GBF, Megaworld and Inquirer all may qualify", 11,
+                SampleData.qualifyingCount());
+
+        SampleData.setCourse(SampleData.COURSE_COMPUTING);
+        assertEquals(Opportunity.ELIGIBLE, gbf.eligibility);
+        assertEquals(Opportunity.NOT_ELIGIBLE, megaworld.eligibility);
+        assertEquals(Opportunity.NOT_ELIGIBLE, inquirer.eligibility);
+        assertEquals(9, SampleData.qualifyingCount());
+
+        SampleData.setCourse(SampleData.COURSE_BUSINESS);
+        assertEquals(Opportunity.NOT_ELIGIBLE, gbf.eligibility);
+        assertEquals(Opportunity.CHECK, megaworld.eligibility);
+        assertEquals(9, SampleData.qualifyingCount());
+
+        SampleData.setCourse(SampleData.COURSE_COMMUNICATION);
+        assertEquals(Opportunity.CHECK, inquirer.eligibility);
+        assertEquals(Opportunity.NOT_ELIGIBLE, megaworld.eligibility);
+
+        SampleData.setCourse(SampleData.COURSE_EDUCATION);
+        assertEquals("TeachSTEM keeps GBF open to education students", Opportunity.CHECK, gbf.eligibility);
+
+        SampleData.reset();
+        assertEquals(Opportunity.CHECK, gbf.eligibility);
+    }
+
     /** OFW Family decides OWWA, 4Ps lifts TES, and Log Out restores the base verdicts. */
     @Test
     public void backgroundSurveyAdjustsOwwaAndTes() {
         SampleData.reset();
+        SampleData.setCourse(SampleData.COURSE_COMPUTING); // counts below are for the CS sample
         Opportunity owwa = SampleData.find("owwa");
         Opportunity tes = SampleData.find("tes");
         assertFalse(SampleData.surveyAnswered);
@@ -145,7 +188,7 @@ public class SampleDataTest {
         assertFalse(SampleData.surveyAnswered);
         assertEquals(Opportunity.CHECK, owwa.eligibility);
         assertEquals(Opportunity.CHECK, tes.eligibility);
-        assertEquals(9, SampleData.qualifyingCount());
+        assertEquals("reset also forgets the course", 11, SampleData.qualifyingCount());
     }
 
     /** The demo journey through the shared in-memory state: save, start, tick, submit, upload, reset. */
