@@ -299,6 +299,22 @@
                     android:layout_marginTop="12dp"
                     android:lineSpacingExtra="3dp"
                     android:textAppearance="@style/Text.Body" />
+
+                <TextView
+                    android:id="@+id/tv_period"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:lineSpacingExtra="3dp"
+                    android:textAppearance="@style/Text.Body" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_details_site"
+                    style="@style/Widget.StudyFund.Button.Secondary"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/button_height"
+                    android:layout_marginTop="16dp"
+                    android:text="@string/action_view_site" />
             </LinearLayout>
 
             <!-- Requirements -->
@@ -461,7 +477,7 @@
             android:layout_width="0dp"
             android:layout_height="@dimen/button_height"
             android:layout_weight="1"
-            android:text="@string/action_start_application" />
+            android:text="@string/action_apply" />
 
         <ImageButton
             android:id="@+id/btn_bookmark_bottom"

@@ -51,6 +51,11 @@ public class Opportunity {
     /** One line explaining the verdict, shown on the details screen. */
     public String eligibilityNote;
     public String about;
+    /** Provider pages; null when no official page is known. */
+    public String registerUrl;
+    public String detailsUrl;
+    /** Estimated application window from the CSV; null when unknown. */
+    public String applicationPeriod;
     public String[] requirements;
     /** Null when the program publishes no essay prompt. */
     public String essayPrompt;

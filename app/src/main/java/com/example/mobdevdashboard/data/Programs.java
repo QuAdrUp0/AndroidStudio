@@ -8,8 +8,6 @@ import static com.example.mobdevdashboard.data.SampleData.CAT_STEM;
 import static com.example.mobdevdashboard.model.Opportunity.CHECK;
 import static com.example.mobdevdashboard.model.Opportunity.ELIGIBLE;
 import static com.example.mobdevdashboard.model.Opportunity.NOT_ELIGIBLE;
-import static com.example.mobdevdashboard.util.BadgeStyler.DEADLINE_SOON;
-import static com.example.mobdevdashboard.util.BadgeStyler.DEADLINE_URGENT;
 import static com.example.mobdevdashboard.util.BadgeStyler.NEUTRAL;
 import static com.example.mobdevdashboard.util.LogoStyler.AMBER;
 import static com.example.mobdevdashboard.util.LogoStyler.NAVY;
@@ -18,6 +16,7 @@ import static com.example.mobdevdashboard.util.LogoStyler.TEAL;
 
 import com.example.mobdevdashboard.model.Opportunity;
 
+import java.util.Comparator;
 import java.util.List;
 
 /**
@@ -56,23 +55,24 @@ final class Programs {
         add(list, new Opportunity("ism", "IS", TEAL,
                         "ISM Scholarship", "International School Manila", "Scholarship",
                         "School scholarship", "Covers", "Gr 7–12", 15,
-                        "Closes Nov 27", DEADLINE_URGENT, "Nov 27, 2026"),
+                        "Expected Nov 2027", NEUTRAL, "Nov 2027"),
                 NOT_ELIGIBLE, "For Filipino students aged 12 or 13 by Sep 1, 2027.",
                 LEAD + "A scholarship at International School Manila covering Grade 7 or 8"
-                        + " through Grade 12. Applications close at 4:00 PM on Nov 27, 2026.",
+                        + " through Grade 12. The last cycle closed at 4:00 PM on Nov 27, 2026; the next is"
+                        + " expected around Nov 2027.",
                 arr("Filipino citizen.",
                         "Aged 12 or 13 by September 1, 2027.",
                         "Entering Grade 7 or 8."),
                 arr("Covers schooling from Grade 7 or 8 through Grade 12."),
                 arr(BIRTH, "School report card", PHOTO),
                 "Read the scholarship page for the full requirements.",
-                "Submit before 4:00 PM on Nov 27, 2026.",
+                "Watch for the next call, expected around Nov 2027.",
                 "Apply at www.ismanila.org/admissions/scholarships");
 
         add(list, full(new Opportunity("owwa", "OW", NAVY,
                         "OWWA Scholarship Programs", "OWWA", "Scholarship",
                         "Up to ₱60,000 / year", "Up to / year", "₱60,000", OWWA_MATCH,
-                        "Closes Nov 2026", DEADLINE_SOON, "Nov 2026",
+                        "Expected Jul 2027", NEUTRAL, "Jul 2027",
                         CAT_FINANCIAL, CAT_MERIT),
                         "Overseas Workers Welfare Administration (OWWA)"),
                 CHECK, OWWA_NOTE,
@@ -82,7 +82,7 @@ final class Programs {
                         + " of OFWs earning US$600 a month or less who study at a state college or"
                         + " university, first come, first served. CMWSP is merit-based. The"
                         + " SY 2026-2027 freshman round ran Nov 10 to 28, 2025, and a similar round"
-                        + " may be open now.",
+                        + " may be open now. The continuing-student round is usually around Jul 2027.",
                 arr("Child, sibling or dependent of an active OWWA-member OFW.",
                         "EDSP incoming freshmen pass a DOST-administered qualifying exam.",
                         "ODSP: parent earns US$600 a month or less, and you study at an SUC."),
@@ -97,7 +97,7 @@ final class Programs {
         add(list, full(new Opportunity("gks", "GK", RED,
                         "Global Korea Scholarship", "Government of Korea (NIIED)", "Scholarship",
                         "Full funding", "Coverage", "Full funding", 64,
-                        "Closes Nov 2026", DEADLINE_SOON, "Nov 2026",
+                        "Expected Mar 2027", NEUTRAL, "Mar 2027",
                         CAT_ABROAD, CAT_MERIT),
                         "Government of Korea (NIIED), through the Korean Embassy in Manila"),
                 CHECK, "Check: the undergraduate track starts a new degree in Korea and asks for"
@@ -364,7 +364,7 @@ final class Programs {
         add(list, full(new Opportunity("metrobank", "MB", AMBER,
                         "Metrobank Scholarship Program", "Metrobank Foundation", "Scholarship",
                         "Scholarship + mentoring", "Slots (2026)", "150", 26,
-                        "Expected Aug 2027", NEUTRAL, "Aug 2027",
+                        "Expected Feb 2027", NEUTRAL, "Feb 2027",
                         CAT_FINANCIAL, CAT_MERIT),
                         "Metrobank Foundation, Inc. (MBFI)"),
                 NOT_ELIGIBLE, "For incoming students at partner schools.",
@@ -536,6 +536,83 @@ final class Programs {
                 "More info: science.upd.edu.ph/?p=11617");
 
         applyStackingRules(list);
+        applyCsv(list);
+        // Soonest expected deadline first; "Varies" (null) last. Stable, so ties keep this order.
+        list.sort(Comparator.comparing((Opportunity o) -> HolidayApi.deadlineBound(o.dueDate),
+                Comparator.nullsLast(Comparator.naturalOrder())));
+    }
+
+    /**
+     * {id, register (Apply), details (official website), estimated application period}
+     * from philippine-scholarships.csv (period text minus its "about N months away" notes).
+     * ism, lingap and asthrdp were looked up on official sites; bdb has no official page, so no links.
+     * Those 4 are not in the CSV, so they have no period.
+     */
+    private static final String[][] CSV = {
+            {"dost", "https://ugs.science-scholarships.ph/", "https://sei.dost.gov.ph",
+                    "Around Aug to Sep 2027. The 2027 cycle closed Sep 17, 2026; results expected around Mar 2027."},
+            {"bpmsp", "https://bpms.ched.gov.ph", "https://region1.ched.gov.ph/call-for-applications/",
+                    "Around May to Jun 2027. Last cycle ran May to Jun 30, 2026."},
+            {"cmsp", "https://legacy.ched.gov.ph/merit-scholarship/", "https://legacy.ched.gov.ph/merit-scholarship/",
+                    "Around May to Jun 2027. Apply through your CHED Regional Office."},
+            {"tes", "https://www.unifast.gov.ph", "https://www.unifast.gov.ph",
+                    "Varies by school. Applications go through each school's scholarship or UniFAST office, usually around enrollment for a semester."},
+            {"owwa", "https://scholarship.owwa.gov.ph", "https://owwa.gov.ph",
+                    "Incoming freshman round may be open now or opening soon (last year: Nov 10 to 28, 2025). Continuing student round usually around Jul 2027."},
+            {"landbank", "https://www.landbank.com/news/iskolar-ng-landbank-to-accept-students-from-poorest-provinces",
+                    "https://www.landbank.com/news/landbank-launches-scholarship-program-for-dependents-of-arbs-farmers-fishers",
+                    "Around Mar to May 2027 through partner state universities."},
+            {"ugo", "https://form.jotform.com/261262431304445", "https://ayalafoundation.org/?p=2235",
+                    "Around May to Jun 2027. 2026 cycle closed Jun 6, 2026. A new form link is issued each cycle."},
+            {"inquirer", "https://plus.inquirer.net/?p=418251", "https://plus.inquirer.net/?p=418251",
+                    "Unknown. No confirmed next cycle date; check the Inquirer Foundation announcement."},
+            {"sm", "https://www.sm-foundation.org/what_we_do/college-scholarship-program/",
+                    "https://www.sm-foundation.org/what_we_do/college-scholarship-program/",
+                    "Around Feb 2027. Last cycle ran Feb 1 to 28, 2026."},
+            {"gbf", "https://form.jotform.com/260333562155452", "https://gokongweibrothersfoundation.org",
+                    "Around Feb to May 2027. 2026 deadline was May 30, 2026. A new form link is issued each cycle."},
+            {"metrobank", "https://su.edu.ph/metrobank-foundation-scholarship-program-now-open-for-silliman-university-applicants/",
+                    "https://su.edu.ph/metrobank-foundation-scholarship-program-now-open-for-silliman-university-applicants/",
+                    "Unconfirmed. One aggregator expects Nov 2026 to Feb 2027; last cycle closed Aug 15, 2026. Apply through a partner school."},
+            {"aboitiz", "https://aboitiz.com/aboitiz-foundation/aboitiz-future-leaders-scholarship",
+                    "https://aboitiz.com/aboitiz-foundation/aboitiz-future-leaders-scholarship",
+                    "First half of 2027. 2026 scholars were notified around Jul 30, 2026."},
+            {"megaworld", "https://www.megaworldfoundation.com/", "https://www.megaworldfoundation.com/",
+                    "Around Feb 2027. Last reported window Feb 11 to 28, 2026; confirm with the Foundation."},
+            {"secbank", "https://www.securitybank.com/?p=4281416", "https://www.securitybank.com/?p=4281416",
+                    "Around Jun to Aug 2027. Deadlines vary by partner school."},
+            {"mext", "https://www.ph.emb-japan.go.jp/itpr_en/00_000193.html", "https://www.ph.emb-japan.go.jp/itpr_en/00_000193.html",
+                    "Around Apr to May 2027. Last cycle ran Apr 22 to May 29, 2026."},
+            {"gks", "https://www.mofa.go.kr/ph-en/brd/m_3272/view.do?seq=761065",
+                    "https://www.mofa.go.kr/ph-en/brd/m_3272/view.do?seq=761065",
+                    "Graduate round around Feb to Mar 2027. Undergraduate embassy track around Sep 2027."},
+            {"aaus", "https://australiaawardsphilippines.org/scholarships/applicants",
+                    "https://australiaawardsphilippines.org/scholarships/applicants",
+                    "Feb 1 to Apr 30, 2027. Same window every year."},
+            {"fulbright", "https://paef.cloud/programs/2/app/index.cfm?CP_ID=23",
+                    "https://fulbright.org.ph/index.php/fulbright-foreign-student-program",
+                    "Around Jan to Apr 2027. Last cycle opened Jan 2026 and closed Apr 30, 2026."},
+            {"chevening", "https://www.chevening.org/apply/", "https://www.chevening.org/apply/",
+                    "Around Aug to Oct 2027. The 2027-28 cycle opened Aug 4, 2026 and is closed."},
+            {"ism", "https://www.ismanila.org/admissions/scholarships", "https://www.ismanila.org/admissions/scholarships",
+                    null},
+            {"lingap", "https://up.edu.ph/up-announces-program-for-brilliant-minds-from-far-flung-communities/",
+                    "https://up.edu.ph/up-announces-program-for-brilliant-minds-from-far-flung-communities/",
+                    null},
+            {"asthrdp", "https://sei.dost.gov.ph", "https://sei.dost.gov.ph",
+                    null},
+    };
+
+    private static void applyCsv(List<Opportunity> list) {
+        for (String[] link : CSV) {
+            for (Opportunity o : list) {
+                if (o.id.equals(link[0])) {
+                    o.registerUrl = link[1];
+                    o.detailsUrl = link[2];
+                    o.applicationPeriod = link[3];
+                }
+            }
+        }
     }
 
     /**

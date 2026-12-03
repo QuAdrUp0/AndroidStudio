@@ -6,12 +6,14 @@ import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
+import com.example.mobdevdashboard.data.HolidayApi;
 import com.example.mobdevdashboard.data.SampleData;
 import com.example.mobdevdashboard.model.ApplicationItem;
 import com.example.mobdevdashboard.model.Opportunity;
 
 import org.junit.Test;
 
+import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -30,11 +32,23 @@ public class SampleDataTest {
             assertEquals(o.id, o.documentNames.length, o.documentReady.length);
             assertNotNull(o.id, o.eligibilityNote);
             assertTrue(o.id, o.requirements.length > 0 && o.benefits.length > 0 && o.steps.length > 0);
+            if (!o.id.equals("bdb")) { // bdb has no official page
+                assertTrue(o.id, o.registerUrl.startsWith("https://") && o.detailsUrl.startsWith("https://"));
+            }
+            // The 4 programs outside the CSV have no estimated period.
+            boolean inCsv = !Arrays.asList("ism", "bdb", "lingap", "asthrdp").contains(o.id);
+            assertEquals(o.id, inCsv, o.applicationPeriod != null);
+        }
+        // Soonest expected deadline first; "Varies" (null bound) last.
+        for (int i = 1; i < all.size(); i++) {
+            String prev = HolidayApi.deadlineBound(all.get(i - 1).dueDate);
+            String cur = HolidayApi.deadlineBound(all.get(i).dueDate);
+            assertTrue(all.get(i).id, cur == null || (prev != null && prev.compareTo(cur) <= 0));
         }
         assertEquals(9, SampleData.qualifyingCount());
         assertEquals("eligible programs lead the dashboard list", "gbf",
                 SampleData.filter(SampleData.CAT_ALL, "").get(0).id);
-        assertEquals("owwa", SampleData.getFeatured().get(0).id);
+        assertEquals("soonest qualifying program leads Closing soon", "gks", SampleData.getFeatured().get(0).id);
     }
 
     /** What UserStore writes to Firestore restores exactly, and restoring doesn't save itself. */
@@ -167,7 +181,7 @@ public class SampleDataTest {
         assertEquals(SampleData.getOpportunities().size() - 1, SampleData.unstartedCount());
 
         SampleData.toggleSaved("ism");
-        assertEquals("a saved card keeps an urgent countdown", "Closes Nov 27",
+        assertEquals("a saved card without a near deadline shows Saved", "Saved",
                 SampleData.getApplications(ApplicationItem.TAB_SAVED).get(0).statusLabel);
 
         SampleData.markDocumentSubmitted(0);

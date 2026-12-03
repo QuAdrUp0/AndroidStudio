@@ -1,7 +1,11 @@
 package com.example.mobdevdashboard;
 
+import android.content.ActivityNotFoundException;
+import android.content.Intent;
 import android.content.res.ColorStateList;
+import android.net.Uri;
 import android.os.Bundle;
+import android.text.TextUtils;
 import android.view.View;
 import android.widget.ImageButton;
 import android.widget.ImageView;
@@ -11,6 +15,7 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
+import androidx.core.text.HtmlCompat;
 import androidx.core.widget.ImageViewCompat;
 import androidx.core.widget.NestedScrollView;
 
@@ -69,6 +74,15 @@ public class OpportunityDetailsActivity extends AppCompatActivity {
 
         bindContent();
         findViewById(R.id.btn_holidays_retry).setOnClickListener(v -> loadHolidays());
+        View site = findViewById(R.id.btn_details_site);
+        site.setVisibility(opportunity.detailsUrl != null ? View.VISIBLE : View.GONE);
+        site.setOnClickListener(v -> openLink(opportunity.detailsUrl));
+        TextView period = findViewById(R.id.tv_period);
+        period.setVisibility(opportunity.applicationPeriod != null ? View.VISIBLE : View.GONE);
+        if (opportunity.applicationPeriod != null) {
+            period.setText(HtmlCompat.fromHtml(getString(R.string.label_application_period,
+                    TextUtils.htmlEncode(opportunity.applicationPeriod)), HtmlCompat.FROM_HTML_MODE_LEGACY));
+        }
         loadHolidays();
 
         View.OnClickListener toggle = v -> {
@@ -177,9 +191,19 @@ public class OpportunityDetailsActivity extends AppCompatActivity {
     }
 
     private void start() {
+        if (opportunity.registerUrl != null) openLink(opportunity.registerUrl);
         SampleData.startApplication(opportunity.id);
         Ui.snack(this, getString(R.string.snack_started));
         bindState();
+    }
+
+    /** Opens a provider page in the browser (explicit ACTION_VIEW Intent). */
+    private void openLink(String url) {
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+        } catch (ActivityNotFoundException e) {
+            Ui.snack(this, getString(R.string.error_no_browser));
+        }
     }
 
     private static String titles(List<Opportunity> list) {
@@ -358,7 +382,7 @@ public class OpportunityDetailsActivity extends AppCompatActivity {
 
         actionButton.setText(inProgress ? R.string.action_submit_application
                 : submitted ? R.string.action_application_submitted
-                : R.string.action_start_application);
+                : R.string.action_apply);
         actionButton.setEnabled(!submitted);
 
         bindExclusivity();

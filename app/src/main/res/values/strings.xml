@@ -132,11 +132,13 @@
     <string name="status_ready">Ready</string>
     <string name="status_needed">Needed</string>
     <string name="status_saved">Saved</string>
-    <string name="action_start_application">Start Application</string>
+    <string name="action_view_site">View official website</string>
+    <string name="label_application_period">&lt;b>Application period:&lt;/b> %1$s</string>
+    <string name="error_no_browser">No browser found to open this link</string>
     <string name="snack_saved">Saved to My Applications</string>
     <string name="snack_removed">Removed from saved</string>
     <string name="snack_started">Application started</string>
-    <string name="action_submit_application">Submit Application</string>
+    <string name="action_submit_application">Mark as Submitted</string>
     <string name="action_application_submitted">Application Submitted</string>
     <string name="snack_submitted">Application submitted</string>
     <string name="checklist_hint">Tap a document when it\'s ready.</string>
@@ -339,7 +341,7 @@
 
     <!-- Background survey (same order as SampleData.BG_*) -->
     <string name="survey_title">Tell us about your background</string>
-    <string name="survey_body">Some scholarships give priority to these groups. Your answers stay on this phone and only change which programs we show you. All questions are optional.</string>
+    <string name="survey_body">Some scholarships give priority to these groups. Your answers are saved privately to your account and only change which programs we show you. All questions are optional.</string>
     <string name="survey_hint">Tick every group that applies to you.</string>
     <string-array name="bg_titles">
         <item>Indigenous People</item>
