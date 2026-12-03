@@ -231,7 +231,7 @@
     <string name="appearance_dark_desc">A darker background for low-light use.</string>
     <string name="appearance_system">System Default</string>
     <string name="appearance_system_desc">Match your device\'s appearance setting.</string>
-    <string name="appearance_footer">%1$s is currently selected. The choice shown here is a visual state only.</string>
+    <string name="appearance_footer">%1$s is currently selected.</string>
 
     <!-- Language -->
     <string name="title_language">Language</string>

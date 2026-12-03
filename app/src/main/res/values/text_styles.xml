@@ -132,7 +132,7 @@
         <item name="android:fontFamily">@font/inter_bold</item>
         <item name="fontFamily">@font/inter_bold</item>
         <item name="android:textSize">15sp</item>
-        <item name="android:textColor">@color/primary</item>
+        <item name="android:textColor">@color/primary_text</item>
     </style>
     <style name="Text.Button">
         <item name="android:fontFamily">@font/inter_semibold</item>
@@ -150,13 +150,13 @@
         <item name="android:fontFamily">@font/inter_semibold</item>
         <item name="fontFamily">@font/inter_semibold</item>
         <item name="android:textSize">14sp</item>
-        <item name="android:textColor">@color/primary</item>
+        <item name="android:textColor">@color/primary_text</item>
     </style>
     <style name="Text.LinkSmall">
         <item name="android:fontFamily">@font/inter_semibold</item>
         <item name="fontFamily">@font/inter_semibold</item>
         <item name="android:textSize">13sp</item>
-        <item name="android:textColor">@color/primary</item>
+        <item name="android:textColor">@color/primary_text</item>
     </style>
     <style name="Text.InputLabel">
         <item name="android:fontFamily">@font/inter_semibold</item>
@@ -193,7 +193,7 @@
         <item name="android:fontFamily">@font/inter_semibold</item>
         <item name="fontFamily">@font/inter_semibold</item>
         <item name="android:textSize">13sp</item>
-        <item name="android:textColor">@color/primary</item>
+        <item name="android:textColor">@color/primary_text</item>
     </style>
     <style name="Text.Tiny">
         <item name="android:fontFamily">@font/inter_bold</item>
@@ -205,7 +205,7 @@
         <item name="android:fontFamily">@font/inter_bold</item>
         <item name="fontFamily">@font/inter_bold</item>
         <item name="android:textSize">12sp</item>
-        <item name="android:textColor">@color/primary</item>
+        <item name="android:textColor">@color/primary_text</item>
     </style>
     <style name="Text.Brand">
         <item name="android:fontFamily">@font/inter_bold</item>

@@ -4,12 +4,23 @@ import android.os.Bundle;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.app.AppCompatDelegate;
 
 import com.example.mobdevdashboard.util.OptionCards;
 import com.example.mobdevdashboard.util.Ui;
 
-/** Appearance choice. Visual state only: the app always stays in the light theme. */
+/** Appearance choice: Light, Dark or System default. Saved and applied app-wide. */
 public class AppearanceActivity extends AppCompatActivity {
+
+    /** Same order as the option cards. */
+    static final int[] MODES = {
+            AppCompatDelegate.MODE_NIGHT_NO,
+            AppCompatDelegate.MODE_NIGHT_YES,
+            AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
+    };
+    static final int[] LABELS = {
+            R.string.appearance_light, R.string.appearance_dark, R.string.appearance_system
+    };
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -28,7 +39,18 @@ public class AppearanceActivity extends AppCompatActivity {
                         getString(R.string.appearance_light_desc),
                         getString(R.string.appearance_dark_desc),
                         getString(R.string.appearance_system_desc)},
-                0,
-                (index, title) -> footer.setText(getString(R.string.appearance_footer, title)));
+                indexOf(StudyFundApp.getNightMode(this)),
+                (index, title) -> {
+                    footer.setText(getString(R.string.appearance_footer, title));
+                    StudyFundApp.setNightMode(this, MODES[index]);
+                });
+    }
+
+    /** The option index for a saved mode (Light if unknown). */
+    static int indexOf(int mode) {
+        for (int i = 0; i < MODES.length; i++) {
+            if (MODES[i] == mode) return i;
+        }
+        return 0;
     }
 }

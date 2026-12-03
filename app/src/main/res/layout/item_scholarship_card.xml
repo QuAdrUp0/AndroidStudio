@@ -63,7 +63,7 @@
                 android:contentDescription="@string/cd_bookmark"
                 android:scaleType="center"
                 android:src="@drawable/ic_bookmark"
-                android:tint="@color/primary" />
+                android:tint="@color/primary_text" />
         </LinearLayout>
 
         <LinearLayout
@@ -81,7 +81,7 @@
                 android:ellipsize="end"
                 android:maxLines="1"
                 android:textAppearance="@style/Text.H3"
-                android:textColor="@color/primary" />
+                android:textColor="@color/primary_text" />
 
             <TextView
                 android:id="@+id/tv_match"

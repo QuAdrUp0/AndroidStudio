@@ -29,6 +29,8 @@ public final class OptionCards {
         List<View> cards = new ArrayList<>();
         for (int i = 0; i < titles.length; i++) {
             View card = inflater.inflate(R.layout.item_option_card, container, false);
+            // Every card reuses the id "radio"; restoring saved state would check the wrong one.
+            card.findViewById(R.id.radio).setSaveEnabled(false);
             ImageView icon = card.findViewById(R.id.iv_icon);
             if (iconRes[i] == 0) {
                 icon.setVisibility(View.GONE);

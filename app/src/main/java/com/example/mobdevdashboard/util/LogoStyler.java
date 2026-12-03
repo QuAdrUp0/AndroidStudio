@@ -24,7 +24,7 @@ public final class LogoStyler {
         switch (color) {
             case NAVY:
                 bg = R.color.primary_tint_strong;
-                fg = R.color.primary;
+                fg = R.color.primary_text;
                 break;
             case AMBER:
                 bg = R.color.warning_tint;
@@ -36,7 +36,7 @@ public final class LogoStyler {
                 break;
             default:
                 bg = R.color.accent_tint;
-                fg = R.color.accent_strong;
+                fg = R.color.accent_text;
                 break;
         }
         logo.setText(initials);

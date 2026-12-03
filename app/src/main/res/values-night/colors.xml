@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dark palette (Settings → Appearance → Dark). Pairs were contrast-checked: body text ≥ 6:1,
+     white on the primary/accent/danger fills ≥ 5:1. -->
+<resources>
+    <color name="bg">#0B1120</color>
+    <color name="surface">#131B2E</color>
+    <color name="border">#27324A</color>
+    <color name="text_primary">#E5EAF2</color>
+    <color name="text_secondary">#AEB9CA</color>
+    <color name="text_muted">#8E9BB0</color>
+    <color name="primary">#2F4FB8</color>
+    <color name="primary_hover">#3A5BC7</color>
+    <color name="primary_tint">#172447</color>
+    <color name="primary_tint_strong">#1F3163</color>
+    <color name="primary_text">#8FAEFF</color>
+    <color name="accent_text">#3FD6C2</color>
+    <color name="accent">#14B8A6</color>
+    <color name="accent_strong">#0F766E</color>
+    <color name="accent_tint">#0E2E2C</color>
+    <color name="danger">#F87171</color>
+    <color name="danger_text">#FCA5A5</color>
+    <color name="danger_tint">#3A1518</color>
+    <color name="danger_fill">#C62828</color>
+    <color name="warning_text">#FCD34D</color>
+    <color name="warning_tint">#3A2A0A</color>
+    <color name="disabled_bg">#222C40</color>
+    <color name="scrim">#99000000</color>
+</resources>

@@ -44,7 +44,7 @@
         app:tabPaddingStart="2dp"
         app:tabRippleColor="@color/primary_tint"
         app:tabSelectedTextAppearance="@style/Text.TabSelected"
-        app:tabSelectedTextColor="@color/primary"
+        app:tabSelectedTextColor="@color/primary_text"
         app:tabTextAppearance="@style/Text.Tab"
         app:tabTextColor="@color/text_muted">
 
@@ -116,7 +116,7 @@
                     android:layout_gravity="center"
                     android:importantForAccessibility="no"
                     android:src="@drawable/ic_bookmark"
-                    app:tint="@color/primary" />
+                    app:tint="@color/primary_text" />
             </FrameLayout>
 
             <TextView

@@ -33,7 +33,7 @@ public final class BottomNavHelper {
     }
 
     public static void setup(Activity activity, int active) {
-        int primary = ContextCompat.getColor(activity, R.color.primary);
+        int primary = ContextCompat.getColor(activity, R.color.primary_text);
         int muted = ContextCompat.getColor(activity, R.color.text_muted);
         for (int i = 0; i < ITEMS.length; i++) {
             boolean isActive = i == active;

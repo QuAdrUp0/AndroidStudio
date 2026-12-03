@@ -36,7 +36,7 @@
                 android:layout_height="16dp"
                 android:importantForAccessibility="no"
                 android:src="@drawable/ic_circle_check"
-                app:tint="@color/accent_strong" />
+                app:tint="@color/accent_text" />
 
             <TextView
                 android:id="@+id/tv_status"

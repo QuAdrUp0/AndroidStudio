@@ -32,7 +32,7 @@
                     android:layout_height="wrap_content"
                     android:text="@string/privacy_notice_title"
                     android:textAppearance="@style/Text.GroupTitle"
-                    android:textColor="@color/primary" />
+                    android:textColor="@color/primary_text" />
 
                 <TextView
                     android:layout_width="match_parent"

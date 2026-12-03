@@ -53,7 +53,7 @@
                 android:ellipsize="end"
                 android:maxLines="1"
                 android:textAppearance="@style/Text.BodySmall"
-                android:textColor="@color/primary_tint_strong" />
+                android:textColor="@color/white_80" />
 
             <Space
                 android:layout_width="match_parent"

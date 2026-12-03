@@ -92,7 +92,7 @@
     </style>
 
     <style name="Widget.StudyFund.Button.Danger">
-        <item name="backgroundTint">@color/danger_text</item>
+        <item name="backgroundTint">@color/danger_fill</item>
         <item name="android:textColor">@color/white</item>
         <item name="rippleColor">@color/white_20</item>
     </style>

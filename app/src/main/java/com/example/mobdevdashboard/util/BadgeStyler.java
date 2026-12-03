@@ -44,14 +44,14 @@ public final class BadgeStyler {
         switch (variant) {
             case MATCH:
             case POSITIVE:
-                return R.color.accent_strong;
+                return R.color.accent_text;
             case DEADLINE_URGENT:
             case DANGER:
                 return R.color.danger_text;
             case DEADLINE_SOON:
                 return R.color.warning_text;
             case TYPE:
-                return R.color.primary;
+                return R.color.primary_text;
             default:
                 return R.color.text_secondary;
         }

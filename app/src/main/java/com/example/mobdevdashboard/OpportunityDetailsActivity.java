@@ -250,7 +250,7 @@ public class OpportunityDetailsActivity extends AppCompatActivity {
         int tint, color, icon, title;
         if (o.eligibility == Opportunity.ELIGIBLE) {
             tint = R.color.accent_tint;
-            color = R.color.accent_strong;
+            color = R.color.accent_text;
             icon = R.drawable.ic_circle_check;
             title = R.string.eligible_title;
         } else if (o.eligibility == Opportunity.CHECK) {
@@ -291,7 +291,7 @@ public class OpportunityDetailsActivity extends AppCompatActivity {
         block.setVisibility(View.VISIBLE);
         boolean conflict = !conflicts.isEmpty();
         int tint = conflict ? R.color.danger_tint : R.color.primary_tint;
-        int color = conflict ? R.color.danger_text : R.color.primary;
+        int color = conflict ? R.color.danger_text : R.color.primary_text;
         block.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(this, tint)));
         ImageViewCompat.setImageTintList(findViewById(R.id.iv_exclusive),
                 ColorStateList.valueOf(ContextCompat.getColor(this, color)));
@@ -328,11 +328,11 @@ public class OpportunityDetailsActivity extends AppCompatActivity {
         ImageView icon = row.findViewById(R.id.iv_icon);
         icon.setImageResource(ready ? R.drawable.ic_circle_check : R.drawable.ic_circle);
         ImageViewCompat.setImageTintList(icon, ColorStateList.valueOf(ContextCompat.getColor(this,
-                ready ? R.color.accent_strong : R.color.text_muted)));
+                ready ? R.color.accent_text : R.color.text_muted)));
         TextView status = row.findViewById(R.id.tv_status);
         status.setText(ready ? R.string.status_ready : R.string.status_needed);
         status.setTextColor(ContextCompat.getColor(this,
-                ready ? R.color.accent_strong : R.color.warning_text));
+                ready ? R.color.accent_text : R.color.warning_text));
     }
 
     /** Bookmark, stage badge, bottom button and checklist, all from the shared sample data. */
@@ -342,7 +342,7 @@ public class OpportunityDetailsActivity extends AppCompatActivity {
 
         int icon = tracked ? R.drawable.ic_bookmark_filled : R.drawable.ic_bookmark;
         ColorStateList tint = ColorStateList.valueOf(ContextCompat.getColor(this,
-                tracked ? R.color.primary : R.color.text_primary));
+                tracked ? R.color.primary_text : R.color.text_primary));
         String description = getString(tracked ? R.string.cd_bookmark_remove : R.string.cd_bookmark);
         for (ImageButton button : new ImageButton[]{bookmarkTop, bookmarkBottom}) {
             button.setImageResource(icon);

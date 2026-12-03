@@ -20,7 +20,7 @@ import com.google.android.material.materialswitch.MaterialSwitch;
 /** Grouped settings list. Rows are inflated from item_settings_row.xml. */
 public class SettingsActivity extends AppCompatActivity {
 
-    private View backgroundRow;
+    private View backgroundRow, appearanceRow;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -40,7 +40,8 @@ public class SettingsActivity extends AppCompatActivity {
 
         LinearLayout general = findViewById(R.id.group_general);
         addNotificationsRow(general);
-        addRow(general, R.drawable.ic_sun, R.string.row_appearance, R.string.appearance_light,
+        appearanceRow = addRow(general, R.drawable.ic_sun, R.string.row_appearance,
+                AppearanceActivity.LABELS[AppearanceActivity.indexOf(StudyFundApp.getNightMode(this))],
                 v -> open(AppearanceActivity.class));
         addRow(general, R.drawable.ic_languages, R.string.row_language, R.string.language_english,
                 v -> open(LanguageActivity.class));
@@ -67,6 +68,9 @@ public class SettingsActivity extends AppCompatActivity {
         TextView value = backgroundRow.findViewById(R.id.tv_value);
         value.setText(Ui.backgroundSummary(this, false));
         value.setVisibility(View.VISIBLE);
+        // ...and the appearance may have just changed on the Appearance screen.
+        ((TextView) appearanceRow.findViewById(R.id.tv_value)).setText(
+                AppearanceActivity.LABELS[AppearanceActivity.indexOf(StudyFundApp.getNightMode(this))]);
     }
 
     private void open(Class<?> screen) {

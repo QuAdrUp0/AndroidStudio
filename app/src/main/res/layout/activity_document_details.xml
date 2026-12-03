@@ -91,7 +91,7 @@
                     android:layout_height="24dp"
                     android:importantForAccessibility="no"
                     android:src="@drawable/ic_upload"
-                    app:tint="@color/primary" />
+                    app:tint="@color/primary_text" />
 
                 <TextView
                     android:id="@+id/tv_file_name"

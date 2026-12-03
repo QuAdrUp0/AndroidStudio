@@ -88,7 +88,7 @@
                             android:id="@+id/tv_type"
                             style="@style/Widget.StudyFund.Badge"
                             android:backgroundTint="@color/primary_tint"
-                            android:textColor="@color/primary" />
+                            android:textColor="@color/primary_text" />
 
                         <TextView
                             android:id="@+id/tv_saved_badge"
@@ -96,7 +96,7 @@
                             android:layout_marginStart="6dp"
                             android:backgroundTint="@color/accent_tint"
                             android:text="@string/status_saved"
-                            android:textColor="@color/accent_strong"
+                            android:textColor="@color/accent_text"
                             android:visibility="gone" />
                     </LinearLayout>
                 </LinearLayout>
@@ -133,7 +133,7 @@
                         android:ellipsize="end"
                         android:maxLines="1"
                         android:textAppearance="@style/Text.Metric"
-                        android:textColor="@color/primary" />
+                        android:textColor="@color/primary_text" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -184,7 +184,7 @@
                         android:layout_marginTop="4dp"
                         android:maxLines="1"
                         android:textAppearance="@style/Text.Metric"
-                        android:textColor="@color/accent_strong" />
+                        android:textColor="@color/accent_text" />
                 </LinearLayout>
             </LinearLayout>
 
@@ -209,7 +209,7 @@
                     android:layout_height="24dp"
                     android:importantForAccessibility="no"
                     android:src="@drawable/ic_circle_check"
-                    app:tint="@color/accent_strong" />
+                    app:tint="@color/accent_text" />
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -223,7 +223,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:textAppearance="@style/Text.Strong"
-                        android:textColor="@color/accent_strong" />
+                        android:textColor="@color/accent_text" />
 
                     <TextView
                         android:id="@+id/tv_eligibility_body"
@@ -256,7 +256,7 @@
                     android:layout_height="24dp"
                     android:importantForAccessibility="no"
                     android:src="@drawable/ic_circle_alert"
-                    app:tint="@color/primary" />
+                    app:tint="@color/primary_text" />
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -270,7 +270,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:textAppearance="@style/Text.Strong"
-                        android:textColor="@color/primary" />
+                        android:textColor="@color/primary_text" />
 
                     <TextView
                         android:id="@+id/tv_exclusive_body"
@@ -339,7 +339,7 @@
                     android:paddingEnd="14dp"
                     android:paddingBottom="12dp"
                     android:textAppearance="@style/Text.Body"
-                    android:textColor="@color/primary" />
+                    android:textColor="@color/primary_text" />
             </LinearLayout>
 
             <!-- Benefits -->

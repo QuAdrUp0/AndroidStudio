@@ -8,4 +8,4 @@
     android:gravity="center"
     android:importantForAccessibility="no"
     android:textAppearance="@style/Text.Initials"
-    android:textColor="@color/accent_strong" />
+    android:textColor="@color/accent_text" />
