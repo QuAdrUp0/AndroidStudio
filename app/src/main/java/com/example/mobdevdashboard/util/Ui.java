@@ -18,6 +18,7 @@ import com.example.mobdevdashboard.OpportunityDetailsActivity;
 import com.example.mobdevdashboard.R;
 import com.example.mobdevdashboard.SignInActivity;
 import com.example.mobdevdashboard.data.SampleData;
+import com.example.mobdevdashboard.data.UserStore;
 import com.example.mobdevdashboard.model.ApplicationItem;
 import com.google.android.material.snackbar.Snackbar;
 
@@ -114,6 +115,20 @@ public final class Ui {
                 : context.getResources().getQuantityString(R.plurals.bg_selected_count, count, count);
     }
 
+    /** The signed-in account's name, or the sample name when none is known. */
+    public static String userName(Context context) {
+        return SampleData.userName != null ? SampleData.userName : context.getString(R.string.user_name);
+    }
+
+    /** "Maria Santos" -> "MS", "maria" -> "M". */
+    public static String initials(String name) {
+        StringBuilder sb = new StringBuilder();
+        for (String part : name.trim().split("\\s+")) {
+            if (!part.isEmpty() && sb.length() < 2) sb.append(Character.toUpperCase(part.charAt(0)));
+        }
+        return sb.toString();
+    }
+
     public static void openDetails(Context context, String opportunityId) {
         Intent intent = new Intent(context, OpportunityDetailsActivity.class);
         intent.putExtra(OpportunityDetailsActivity.EXTRA_ID, opportunityId);
@@ -122,7 +137,7 @@ public final class Ui {
 
     /** Returns to Sign In, clears the whole back stack and resets the demo data. */
     public static void signOut(Activity activity) {
-        SampleData.reset();
+        UserStore.signOut(); // Firebase sign-out + clear local state; the Firestore copy stays
         Intent intent = new Intent(activity, SignInActivity.class);
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         activity.startActivity(intent);

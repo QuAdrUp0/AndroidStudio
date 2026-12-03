@@ -9,11 +9,13 @@ import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import androidx.core.widget.ImageViewCompat;
 
+import com.example.mobdevdashboard.data.UserStore;
 import com.example.mobdevdashboard.util.Ui;
 import com.google.android.material.materialswitch.MaterialSwitch;
 
@@ -121,9 +123,20 @@ public class SettingsActivity extends AppCompatActivity {
         dialog.findViewById(R.id.dialog_scrim).setOnClickListener(v -> dialog.dismiss());
         dialog.findViewById(R.id.btn_cancel).setOnClickListener(v -> dialog.dismiss());
         dialog.findViewById(R.id.btn_delete).setOnClickListener(v -> {
-            dialog.dismiss();
-            // Nothing is actually deleted in this sample.
-            Ui.signOut(this);
+            v.setEnabled(false);
+            // Deletes users/{uid} in Firestore, then the Firebase account itself.
+            UserStore.deleteAccount(error -> {
+                dialog.dismiss();
+                if (error == null) {
+                    Ui.signOut(this);
+                } else if (error.contains("recent")) {
+                    // Firebase only deletes an account after a recent login.
+                    Toast.makeText(this, R.string.error_delete_relogin, Toast.LENGTH_LONG).show();
+                    Ui.signOut(this);
+                } else {
+                    Ui.snack(this, getString(R.string.error_delete_failed));
+                }
+            });
         });
         dialog.show();
     }

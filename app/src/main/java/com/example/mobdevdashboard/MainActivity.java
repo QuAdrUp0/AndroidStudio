@@ -158,6 +158,9 @@ public class MainActivity extends AppCompatActivity implements OpportunityAdapte
         greeting.setText(hour >= 5 && hour < 12 ? R.string.greeting_morning
                 : hour >= 12 && hour < 18 ? R.string.greeting_afternoon : R.string.greeting_evening);
         bindBanner();
+        String name = Ui.userName(this);
+        ((TextView) findViewById(R.id.tv_user_name)).setText(name);
+        ((TextView) findViewById(R.id.tv_avatar)).setText(Ui.initials(name));
     }
 
     /** Resume an In Progress application first, then acknowledge submissions, else show the matches. */
@@ -261,7 +264,7 @@ public class MainActivity extends AppCompatActivity implements OpportunityAdapte
         bindNotifications(container, popup);
 
         panel.findViewById(R.id.btn_mark_read).setOnClickListener(v -> {
-            SampleData.notificationsRead = true;
+            SampleData.markNotificationsRead();
             bellCount.setVisibility(View.GONE);
             bindNotifications(container, popup);
         });

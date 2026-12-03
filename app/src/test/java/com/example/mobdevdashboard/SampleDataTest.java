@@ -37,6 +37,50 @@ public class SampleDataTest {
         assertEquals("owwa", SampleData.getFeatured().get(0).id);
     }
 
+    /** What UserStore writes to Firestore restores exactly, and restoring doesn't save itself. */
+    @Test
+    public void firestoreMapRoundTrips() {
+        SampleData.reset();
+        SampleData.userName = "Maria Santos";
+        SampleData.toggleSaved("sm");
+        SampleData.startApplication("tes");
+        SampleData.setDocumentReady("tes", 0, true);
+        SampleData.setDocumentReady("tes", 2, true);
+        SampleData.startApplication("gbf");
+        Opportunity gbf = SampleData.find("gbf");
+        for (int i = 0; i < gbf.documentNames.length; i++) SampleData.setDocumentReady("gbf", i, true);
+        SampleData.submitApplication("gbf");
+        boolean[] answers = new boolean[SampleData.BG_COUNT];
+        answers[SampleData.BG_OFW] = true;
+        SampleData.setBackground(answers);
+        SampleData.markDocumentSubmitted(1);
+        SampleData.markNotificationsRead();
+        String submittedLine = SampleData.getApplications(ApplicationItem.TAB_SUBMITTED).get(0).dateLine;
+
+        java.util.Map<String, Object> saved = SampleData.toMap();
+        SampleData.reset();
+        int[] writes = {0};
+        SampleData.onChange = () -> writes[0]++;
+        SampleData.fromMap(saved);
+        SampleData.onChange = null;
+
+        assertEquals("restoring must not write back to Firestore", 0, writes[0]);
+        assertEquals("Maria Santos", SampleData.userName);
+        assertTrue(SampleData.isSaved("sm"));
+        assertEquals(ApplicationItem.TAB_IN_PROGRESS, SampleData.stageOf("tes"));
+        assertEquals(2, SampleData.getApplications(ApplicationItem.TAB_IN_PROGRESS).get(0).docsReady);
+        assertEquals(ApplicationItem.TAB_SUBMITTED, SampleData.stageOf("gbf"));
+        assertEquals(submittedLine, SampleData.getApplications(ApplicationItem.TAB_SUBMITTED).get(0).dateLine);
+        assertTrue(SampleData.surveyAnswered);
+        assertEquals(Opportunity.ELIGIBLE, SampleData.find("owwa").eligibility);
+        assertEquals("Pending Review", SampleData.getDocuments().get(1).statusLabel);
+        assertTrue(SampleData.notificationsRead);
+
+        SampleData.fromMap(null);
+        assertNull(SampleData.userName);
+        assertEquals(0, SampleData.getApplications(ApplicationItem.TAB_SAVED).size());
+    }
+
     /** Government programs exclude each other; Landbank excludes all; Metrobank excludes full ones. */
     @Test
     public void conflictsAreDetected() {

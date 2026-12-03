@@ -11,8 +11,10 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 
 /**
  * Single in-memory source of truth for the hardcoded sample data.
@@ -64,8 +66,21 @@ public final class SampleData {
     private SampleData() {
     }
 
+    /** Display name of the signed-in account; null falls back to the sample name. */
+    public static String userName;
+
+    /** Called after every change the student makes; UserStore saves to Firestore from it. */
+    public static Runnable onChange;
+    /** True while fromMap rebuilds state, so a restore doesn't write itself back. */
+    private static boolean restoring;
+
+    private static void changed() {
+        if (onChange != null && !restoring) onChange.run();
+    }
+
     /** Back to a brand-new account: undoes everything the user can change at runtime. */
     public static void reset() {
+        userName = null;
         APPLICATIONS.clear();
         notificationsRead = false;
         for (Opportunity o : OPPORTUNITIES) Arrays.fill(o.documentReady, false);
@@ -82,6 +97,117 @@ public final class SampleData {
         System.arraycopy(answers, 0, background, 0, BG_COUNT);
         surveyAnswered = true;
         applyBackground();
+        changed();
+    }
+
+    public static void markNotificationsRead() {
+        notificationsRead = true;
+        changed();
+    }
+
+    // ---------------------------------------------------------------- Firestore document
+
+    /**
+     * Everything the student can change, as a Firestore-ready map (users/{uid}).
+     * Only state is stored; titles, verdicts and progress are rebuilt from it on load.
+     */
+    public static Map<String, Object> toMap() {
+        Map<String, Object> map = new HashMap<>();
+        map.put("name", userName);
+        map.put("surveyAnswered", surveyAnswered);
+        List<Boolean> bg = new ArrayList<>();
+        for (boolean b : background) bg.add(b);
+        map.put("background", bg);
+        map.put("notificationsRead", notificationsRead);
+
+        List<Map<String, Object>> apps = new ArrayList<>();
+        for (ApplicationItem item : APPLICATIONS) {
+            Map<String, Object> app = new HashMap<>();
+            app.put("id", item.opportunityId);
+            app.put("tab", (long) item.tab);
+            app.put("dateLine", item.dateLine);
+            apps.add(app);
+        }
+        map.put("applications", apps);
+
+        Map<String, Object> ready = new HashMap<>();
+        for (Opportunity o : OPPORTUNITIES) {
+            if (o.documentsReadyCount() == 0) continue;
+            List<Boolean> ticks = new ArrayList<>();
+            for (boolean b : o.documentReady) ticks.add(b);
+            ready.put(o.id, ticks);
+        }
+        map.put("documentReady", ready);
+
+        List<Long> submittedDocs = new ArrayList<>();
+        for (int i = 0; i < DOCUMENTS.size(); i++) {
+            if (DOCUMENTS.get(i).action == DocumentItem.ACTION_VIEW) submittedDocs.add((long) i);
+        }
+        map.put("submittedDocs", submittedDocs);
+        return map;
+    }
+
+    /** Rebuilds the state saved by toMap (a missing or partial map means a fresh account). */
+    @SuppressWarnings("unchecked")
+    public static void fromMap(Map<String, Object> map) {
+        reset();
+        if (map == null) return;
+        restoring = true;
+        try {
+            userName = (String) map.get("name");
+            notificationsRead = Boolean.TRUE.equals(map.get("notificationsRead"));
+
+            // Ticks first, so restored cards count their ready documents.
+            Object ready = map.get("documentReady");
+            if (ready instanceof Map) {
+                for (Map.Entry<String, Object> e : ((Map<String, Object>) ready).entrySet()) {
+                    Opportunity o = find(e.getKey());
+                    if (o == null || !(e.getValue() instanceof List)) continue;
+                    List<Object> ticks = (List<Object>) e.getValue();
+                    for (int i = 0; i < ticks.size() && i < o.documentReady.length; i++) {
+                        o.documentReady[i] = Boolean.TRUE.equals(ticks.get(i));
+                    }
+                }
+            }
+
+            Object apps = map.get("applications");
+            if (apps instanceof List) {
+                for (Object a : (List<Object>) apps) {
+                    if (!(a instanceof Map)) continue;
+                    Map<String, Object> app = (Map<String, Object>) a;
+                    Opportunity o = find((String) app.get("id"));
+                    if (o == null || !(app.get("tab") instanceof Number)) continue;
+                    int tab = ((Number) app.get("tab")).intValue();
+                    if (tab == ApplicationItem.TAB_SAVED) {
+                        toggleSaved(o.id);
+                    } else if (tab == ApplicationItem.TAB_IN_PROGRESS) {
+                        startApplication(o.id);
+                    } else if (tab == ApplicationItem.TAB_SUBMITTED) {
+                        addApplication(tab, o, (String) app.get("dateLine"), "Submitted",
+                                BadgeStyler.TYPE);
+                    }
+                }
+            }
+
+            Object docs = map.get("submittedDocs");
+            if (docs instanceof List) {
+                for (Object index : (List<Object>) docs) {
+                    int i = index instanceof Number ? ((Number) index).intValue() : -1;
+                    if (i >= 0 && i < DOCUMENTS.size()) markDocumentSubmitted(i);
+                }
+            }
+
+            if (Boolean.TRUE.equals(map.get("surveyAnswered")) && map.get("background") instanceof List) {
+                List<Object> bg = (List<Object>) map.get("background");
+                boolean[] answers = new boolean[BG_COUNT];
+                for (int i = 0; i < bg.size() && i < BG_COUNT; i++) {
+                    answers[i] = Boolean.TRUE.equals(bg.get(i));
+                }
+                setBackground(answers);
+            }
+        } finally {
+            restoring = false;
+        }
     }
 
     /**
@@ -228,11 +354,13 @@ public final class SampleData {
         ApplicationItem existing = findApplication(opportunityId, ApplicationItem.TAB_SAVED);
         if (existing != null) {
             APPLICATIONS.remove(existing);
+            changed();
             return false;
         }
         Opportunity o = find(opportunityId);
         if (o == null) return false;
         addTracked(ApplicationItem.TAB_SAVED, o, "Saved", BadgeStyler.NEUTRAL);
+        changed();
         return true;
     }
 
@@ -242,6 +370,7 @@ public final class SampleData {
         if (o == null || stageOf(opportunityId) != -1) return;
         APPLICATIONS.remove(findApplication(opportunityId, ApplicationItem.TAB_SAVED));
         addTracked(ApplicationItem.TAB_IN_PROGRESS, o, "In Progress", BadgeStyler.TYPE);
+        changed();
     }
 
     /** Saved and In Progress cards show the deadline countdown instead when it is urgent or soon. */
@@ -259,6 +388,7 @@ public final class SampleData {
         if (o == null || item == null) return;
         o.documentReady[index] = ready;
         item.docsReady = o.documentsReadyCount();
+        changed();
     }
 
     /**
@@ -275,6 +405,7 @@ public final class SampleData {
         String today = new SimpleDateFormat("MMM d, yyyy", Locale.US).format(new Date());
         addApplication(ApplicationItem.TAB_SUBMITTED, o, "Submitted " + today, "Submitted",
                 BadgeStyler.TYPE);
+        changed();
         return true;
     }
 
@@ -319,6 +450,7 @@ public final class SampleData {
         DocumentItem d = DOCUMENTS.get(index);
         DOCUMENTS.set(index, new DocumentItem(d.name, "Pending Review", BadgeStyler.DEADLINE_SOON,
                 R.drawable.ic_clock, R.color.warning_text, DocumentItem.ACTION_VIEW, "View", false));
+        changed();
     }
 
     public static List<DocumentItem> getDocuments() {

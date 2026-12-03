@@ -4,7 +4,12 @@ import android.os.Bundle;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.example.mobdevdashboard.data.UserStore;
 import com.example.mobdevdashboard.util.Ui;
+import com.google.firebase.FirebaseNetworkException;
+import com.google.firebase.auth.EmailAuthProvider;
+import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException;
+import com.google.firebase.auth.FirebaseUser;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 
@@ -38,8 +43,26 @@ public class ChangePasswordActivity extends AppCompatActivity {
             tilConfirm.setError(confirmBad ? getString(R.string.error_password_mismatch) : null);
             if (currentBad || newBad || confirmBad) return;
 
+            FirebaseUser user = UserStore.currentUser();
+            if (user == null || user.getEmail() == null) return;
             v.setEnabled(false);
-            Ui.snackThenFinish(this, getString(R.string.snack_password_saved));
+            // Firebase needs a fresh login before a password change: re-check the current one.
+            user.reauthenticate(EmailAuthProvider.getCredential(user.getEmail(), current))
+                    .continueWithTask(task -> {
+                        if (!task.isSuccessful()) throw task.getException();
+                        return user.updatePassword(fresh);
+                    })
+                    .addOnSuccessListener(ok -> Ui.snackThenFinish(this,
+                            getString(R.string.snack_password_saved)))
+                    .addOnFailureListener(e -> {
+                        v.setEnabled(true);
+                        if (e instanceof FirebaseAuthInvalidCredentialsException) {
+                            tilCurrent.setError(getString(R.string.error_current_wrong));
+                        } else {
+                            Ui.snack(this, getString(e instanceof FirebaseNetworkException
+                                    ? R.string.error_network : R.string.error_password_failed));
+                        }
+                    });
         });
         findViewById(R.id.btn_cancel).setOnClickListener(v -> finish());
     }

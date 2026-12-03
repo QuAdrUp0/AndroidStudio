@@ -36,6 +36,7 @@
                     android:backgroundTint="@color/primary"
                     android:gravity="center"
                     android:importantForAccessibility="no"
+                    android:id="@+id/tv_avatar"
                     android:text="@string/user_initials"
                     android:textAppearance="@style/Text.Avatar" />
 
@@ -55,6 +56,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:id="@+id/tv_user_name"
                         android:text="@string/user_name"
                         android:textAppearance="@style/Text.SectionTitle" />
                 </LinearLayout>

@@ -36,12 +36,27 @@
     <string name="sign_in_title">Welcome back</string>
     <string name="sign_in_providers">%1$d Philippine programs from CHED, DOST, OWWA and more</string>
     <string name="sign_in_subtitle">Log in to see scholarships you qualify for and track your deadlines.</string>
-    <string name="label_username">Username</string>
     <string name="label_password">Password</string>
-    <string name="sample_username" translatable="false">alex.reyes</string>
-    <string name="sample_password" translatable="false">studyfund2026</string>
     <string name="action_log_in">Log in</string>
-    <string name="error_username_required">Enter your username.</string>
+    <string name="sign_up_title">Create your account</string>
+    <string name="sign_up_subtitle">Create an account to save your matches and track your deadlines on any phone.</string>
+    <string name="label_email">Email</string>
+    <string name="label_confirm_password_signup">Confirm password</string>
+    <string name="action_create_account">Create account</string>
+    <string name="action_please_wait">Please wait…</string>
+    <string name="auth_prompt_new">New to StudyFund?</string>
+    <string name="auth_prompt_existing">Already have an account?</string>
+    <string name="error_email_required">Enter your email.</string>
+    <string name="error_email_invalid">Enter a valid email address.</string>
+    <string name="error_email_in_use">An account with this email already exists. Log in instead.</string>
+    <string name="error_wrong_credentials">Email or password is incorrect.</string>
+    <string name="error_network">No connection. Check your internet and try again.</string>
+    <string name="error_auth_generic">Couldn\'t sign in. Please try again.</string>
+    <string name="error_current_wrong">Your current password is incorrect.</string>
+    <string name="error_password_failed">The password could not be changed. Please try again.</string>
+    <string name="error_delete_relogin">For your security, log in again, then delete your account.</string>
+    <string name="error_delete_failed">The account could not be deleted. Check your connection and try again.</string>
+    <string name="error_load_failed">Couldn\'t load your saved progress. Check your connection and log in again.</string>
     <string name="error_password_required">Enter your password.</string>
     <string name="toast_logged_in">Logged in as %1$s</string>
 
@@ -205,7 +220,7 @@
     <string name="action_save_changes">Save Changes</string>
     <string name="error_name_required">Enter your full name.</string>
     <string name="error_age_required">Enter a valid age.</string>
-    <string name="snack_profile_saved">Changes saved (sample only)</string>
+    <string name="snack_profile_saved">Changes saved</string>
 
     <!-- Change password -->
     <string name="title_change_password">Change Password</string>

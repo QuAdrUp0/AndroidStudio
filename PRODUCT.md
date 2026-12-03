@@ -35,9 +35,10 @@ Tracking supports the match. Saved, In Progress, Submitted and Awarded applicati
 
 ## Capabilities and Constraints
 
-- The app is frontend only: no backend, no network and no database.
-- All data is hardcoded in `app/src/main/java/com/example/mobdevdashboard/data/SampleData.java` and kept in memory. Saved and applied state is shared across screens for one session.
-- The demo starts as a brand-new account, with nothing saved or applied for and no documents submitted. Log Out and Delete Account reset the app to that state.
+- Backend is Firebase (project `studyfund-e53ae`): Authentication with email/password accounts, and Cloud Firestore storing each account's progress in `users/{uid}` (`data/UserStore.java`). Security rules let a user read and write only their own document.
+- The scholarship catalog is hardcoded in `data/Programs.java`. Per-account state (applications, checklist ticks, survey answers, uploaded-document status, name) lives in `data/SampleData.java` while the app runs and is saved to Firestore on every change.
+- Holidays come from the public Nager.Date API (`data/HolidayApi.java`).
+- A new account starts empty, with nothing saved or applied for and no documents submitted. Log Out keeps the account's data in the cloud; Delete Account removes the Firestore document and the account.
 - The class requires XML layouts (Android Views) with Material Components, not Jetpack Compose. The code is in Java.
 - Screens:
   - Sign In

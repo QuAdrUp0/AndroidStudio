@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "631021191653",
+    "project_id": "studyfund-e53ae",
+    "storage_bucket": "studyfund-e53ae.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:631021191653:android:3e8f6137888caa9edbaf0c",
+        "android_client_info": {
+          "package_name": "com.example.mobdevdashboard"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCYc2eVC2wotvPz_5esUs_D6DdkXezAzAw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

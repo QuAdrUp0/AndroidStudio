@@ -52,6 +52,7 @@ public class ProfileActivity extends AppCompatActivity {
         // Rebuilt every time: an upload on Document Details changes a row's status.
         bindDocuments();
         ((TextView) findViewById(R.id.tv_background)).setText(Ui.backgroundSummary(this, true));
+        ((TextView) findViewById(R.id.tv_user_name)).setText(Ui.userName(this));
     }
 
     private void bindDocuments() {
